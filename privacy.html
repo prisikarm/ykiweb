@@ -87,7 +87,7 @@
         <li>This website sets <strong>no cookies unless you accept them</strong>. If you accept, Google cookies help us understand how the site is used and which of our ads work. We never use your data for ad personalization or remarketing.</li>
         <li>We count visits with GoatCounter, which doesn't identify you or store your IP address.</li>
         <li>If you join the launch waitlist, we keep your email, language and phone type <strong>only to tell you when YKItie launches</strong>.</li>
-        <li>In the <strong>YKItie app</strong>, your progress stays on your phone. There's no account, and no ads or tracking.</li>
+        <li>In the <strong>YKItie app</strong>, your progress is stored on your phone. If you have a subscription or lifetime purchase, a backup copy is also kept on our server so you can continue on a new phone; you can turn it off. There's no account, and no ads or tracking.</li>
         <li>Texts you send for <strong>writing feedback</strong> go to an AI service to be checked and aren't stored by us. Speech recognition is done by your phone's own speech service.</li>
         <li>We never sell or share your data for marketing. You can ask us to delete it at any time.</li>
       </ul>
@@ -166,9 +166,17 @@
     <h2 id="app">7. The YKItie app</h2>
     <p>This section covers the YKItie app for Android and iPhone. Sections 1, 5 and 8 apply to the app too.</p>
 
-    <h3>a) Stored only on your phone</h3>
-    <p>Your lesson progress, study time, streak, word cards and their review schedule, mock test answers and results, and your settings (daily plan, test month, reminder time, voice speed) are stored <strong>only on your phone</strong>. We have no account system and never receive this data. Daily reminders are scheduled on your phone too.</p>
-    <p>To delete it, use <em>Settings → Delete all data</em> in the app, or uninstall the app.</p>
+    <h3>a) Your progress: on your phone, and a backup for paying learners</h3>
+    <p>Your lesson progress, study time, streak, word cards and their review schedule, mock test answers and results (including the texts you write in mock writing tasks and the text of what you said in mock speaking tasks, as recognised by your phone), and your settings (daily plan, test month, reminder time, voice speed) are stored <strong>on your phone</strong>. Daily reminders are scheduled on your phone too. We have no account system.</p>
+    <p><strong>Progress backup.</strong> If you have an active subscription or lifetime purchase, the app also saves a copy of that same progress on our server, so that when you restore your purchase on a new phone you can carry on where you left off. The backup:</p>
+    <ul>
+      <li>contains only the progress, mock test answers and settings listed above. No name, email or voice recordings;</li>
+      <li>is linked only to your anonymous RevenueCat customer ID, which our server uses to check with RevenueCat that you have a purchase;</li>
+      <li>is stored with <strong>Cloudflare</strong> (Durable Objects storage) and replaced each time the app saves;</li>
+      <li>is deleted when you turn off <em>Settings → Progress backup</em>, when you use <em>Settings → Delete all data</em>, or automatically <strong>12 months after it was last saved</strong>.</li>
+    </ul>
+    <p>Without a purchase, or with the backup turned off, your progress is only on your phone. Uninstalling the app deletes the copy on your phone; the backup then stays until it expires, so turn it off first if you want it gone right away, or email us.</p>
+    <p><strong>Legal basis</strong> for the backup: performing our contract with you, as it is part of the paid service (GDPR Article 6(1)(b)).</p>
 
     <h3>b) Speech practice</h3>
     <p>Speaking exercises need the microphone. The app <strong>doesn't record or store your voice</strong> and never sends audio to us. To turn speech into text, it uses your phone's own speech recognition: first the offline Finnish recognizer if your phone has one; otherwise <strong>Google's speech service</strong> on Android or <strong>Apple's speech recognition</strong> on iPhone, which process the audio on their servers under their own privacy policies. The recognized text stays in the app to score your answer and isn't saved.</p>
@@ -185,7 +193,7 @@
     <p><strong>Legal basis:</strong> providing the service you asked for (GDPR Article 6(1)(b)); the daily limits rely on our legitimate interest in preventing abuse (Article 6(1)(f)).</p>
 
     <h3>d) Subscriptions</h3>
-    <p>Payments go through <strong>Google Play</strong> or the <strong>App Store</strong>; we never see your card details. We use <strong>RevenueCat</strong> to check which plan you have (Monthly, Lifetime or the free trial). RevenueCat receives an anonymous app user ID, your purchase and renewal history, and basic device details such as platform, app version and country. We don't send it your name or email.</p>
+    <p>Payments go through <strong>Google Play</strong> or the <strong>App Store</strong>; we never see your card details. We use <strong>RevenueCat</strong> to check which plan you have (Monthly, Lifetime or the free trial), in the app and, for the progress backup, from our server. RevenueCat receives an anonymous app user ID, your purchase and renewal history, and basic device details such as platform, app version and country. We don't send it your name or email.</p>
     <p><strong>Legal basis:</strong> performing our contract with you (GDPR Article 6(1)(b)).</p>
 
     <h3>e) What the app doesn't do</h3>
@@ -196,7 +204,7 @@
     <table>
     <thead><tr><th>Provider</th><th>What for</th><th>Data</th></tr></thead>
     <tbody>
-    <tr><td>Cloudflare, Inc. (USA)</td><td>Runs our writing-feedback server</td><td>Writing texts in transit; daily counters (random install ID, hashed IP)</td></tr>
+    <tr><td>Cloudflare, Inc. (USA)</td><td>Runs our server for writing feedback and the progress backup</td><td>Writing texts in transit; progress backups (paying learners, linked to an anonymous customer ID); daily counters (random install ID, customer ID, hashed IP)</td></tr>
     <tr><td>OpenRouter, Inc. (USA) and the AI hosting provider it routes to (mainly USA, never China)</td><td>Checks your writing</td><td>Writing texts, task and level</td></tr>
     <tr><td>RevenueCat, Inc. (USA)</td><td>Subscription status</td><td>Anonymous app user ID, purchases, basic device details</td></tr>
     <tr><td>Google LLC / Apple Inc.</td><td>App stores and payments; speech recognition when your phone has no offline Finnish</td><td>Purchase data; speech audio</td></tr>
