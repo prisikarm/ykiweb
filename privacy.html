@@ -174,7 +174,13 @@
     <p>Speaking exercises need the microphone. The app <strong>doesn't record or store your voice</strong> and never sends audio to us. To turn speech into text, it uses your phone's own speech recognition: first the offline Finnish recognizer if your phone has one; otherwise <strong>Google's speech service</strong> on Android or <strong>Apple's speech recognition</strong> on iPhone, which process the audio on their servers under their own privacy policies. The recognized text stays in the app to score your answer and isn't saved.</p>
 
     <h3>c) AI writing feedback</h3>
-    <p>When you tap <em>Get feedback</em> on a writing task, the app sends <strong>the text you wrote</strong>, the task and your course level to our server on <strong>Cloudflare</strong>. It forwards them to <strong>OpenRouter</strong>, which passes them to an AI model (currently DeepSeek V4.1 Flash) to check. The feedback comes back to your phone. <strong>We don't store your texts</strong>; the in-app note asks you not to include personal details such as your full name or address. <span class="ph">[To confirm: OpenRouter prompt logging off for our account; which provider runs the model, where, and its retention.]</span></p>
+    <p>When you tap <em>Get feedback</em> on a writing task, the app sends <strong>the text you wrote</strong>, the task and your course level to our server on <strong>Cloudflare</strong>. It forwards them to <strong>OpenRouter</strong>, which passes them to an AI hosting provider that runs the model (currently the open model DeepSeek V4.1 Flash) to check. The feedback comes back to your phone. <strong>We don't store your texts</strong>; the in-app note asks you not to include personal details such as your full name or address.</p>
+    <ul>
+      <li><strong>No logging at OpenRouter:</strong> prompt logging is turned off for our account, so OpenRouter doesn't keep your text.</li>
+      <li><strong>No storing or training:</strong> we only allow providers that don't store your text or use it to train AI models.</li>
+      <li><strong>Not in China:</strong> we exclude providers based in China, including DeepSeek's own service. The model runs at hosting companies mainly in the USA, such as Google, Together AI, Fireworks AI or DeepInfra; OpenRouter picks the fastest one available.</li>
+      <li><strong>Transfers outside the EU:</strong> because these providers are mainly in the USA, your text is processed there, under the EU-US Data Privacy Framework or the European Commission's Standard Contractual Clauses.</li>
+    </ul>
     <p>To stop the service being misused, our server counts feedback requests per day for each install (by a random ID the app creates, not linked to you) and per IP address, which is stored only as a one-way hash. The counters hold a date and a number, nothing else.</p>
     <p><strong>Legal basis:</strong> providing the service you asked for (GDPR Article 6(1)(b)); the daily limits rely on our legitimate interest in preventing abuse (Article 6(1)(f)).</p>
 
@@ -191,7 +197,7 @@
     <thead><tr><th>Provider</th><th>What for</th><th>Data</th></tr></thead>
     <tbody>
     <tr><td>Cloudflare, Inc. (USA)</td><td>Runs our writing-feedback server</td><td>Writing texts in transit; daily counters (random install ID, hashed IP)</td></tr>
-    <tr><td>OpenRouter, Inc. (USA) and the AI model provider it routes to</td><td>Checks your writing</td><td>Writing texts, task and level</td></tr>
+    <tr><td>OpenRouter, Inc. (USA) and the AI hosting provider it routes to (mainly USA, never China)</td><td>Checks your writing</td><td>Writing texts, task and level</td></tr>
     <tr><td>RevenueCat, Inc. (USA)</td><td>Subscription status</td><td>Anonymous app user ID, purchases, basic device details</td></tr>
     <tr><td>Google LLC / Apple Inc.</td><td>App stores and payments; speech recognition when your phone has no offline Finnish</td><td>Purchase data; speech audio</td></tr>
     </tbody>
