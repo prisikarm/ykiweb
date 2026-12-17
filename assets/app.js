@@ -138,51 +138,74 @@
     if (t) {
       track(t.dataset.track);
       if (canWaitlist && t.dataset.track === "trial-click-pricing") { e.preventDefault(); openWaitlist("trial-pricing"); }
+      if (canWaitlist && t.dataset.track === "lifetime-click-pricing") { e.preventDefault(); openWaitlist("lifetime-pricing"); }
     }
   });
 
   // Hide the email link entirely until the waitlist is connected
-  if (!canWaitlist) document.querySelectorAll(".notify-link").forEach(function (el) { el.hidden = true; });
+  if (!canWaitlist) document.querySelectorAll(".notify-link, .text-link[data-waitlist]").forEach(function (el) { el.hidden = true; });
 
   // ---------- Finnish / Swedish content for the mockups ----------
   var T = {
     fi: {
       hello: "hei",
-      langName: "Finnish",
       greet: "Huomenta!",
       topic: "Asiointi virastossa",
-      floatWord: "kirjasto",
       fcWord: "kirjasto",
-      fcIpa: "/ˈkirjɑsto/",
-      fcEx: "Menen <b>kirjastoon</b> lauantaina.",
+      fcEx: "<b>Kirjasto</b> on auki tänään.",
+      miniWord: "kirjasto",
+      grTitle: "Partitiivi: kahvia, vettä, leipää",
+      grText: "After numbers and words of amount, Finnish uses the partitive case: <b>kaksi kahvia</b>, <b>vähän vettä</b>.",
+      grEx1: "Saisinko kaksi kahvia?",
+      grEx2: "Haluan vähän vettä.",
+      grEx3: "Ostan leipää ja maitoa.",
       rdTitle: "Uusi työpaikka",
       rdText: "Mari aloitti uudessa työpaikassa maanantaina. Toimisto on lähellä <mark>rautatieasemaa</mark>, joten hän kulkee töihin junalla. Kollegat ovat ystävällisiä, ja lounas syödään yhdessä kello yksitoista.",
       rdPopW: "rautatieasema",
       rdQ: "Miten Mari kulkee töihin?",
       rdA: "Bussilla", rdB: "Junalla", rdC: "Pyörällä",
-      lsTitle: "Kuulutus rautatieasemalla",
-      lsQ: "Mihin aikaan juna lähtee?",
-      spPrompt: "Kerro, mitä teit viime viikonloppuna.",
-      spAnswer: "Lauantaina kävin torilla ja <u>ostin</u> mansikoita. Illalla katsoin elokuvan."
+      tapA: "Toimisto on lähellä", tapW: "rautatieasemaa", tapM: "rautatieasema = railway station",
+      lsTitle: "Soitto lääkäriasemalle",
+      lsQ: "Milloin Ainon aika on?",
+      lsA: "Maanantaina", lsB: "Torstaina", lsC: "Perjantaina",
+      spMarked: '<span class="ok">Missä</span> <span class="ok">on</span> <span class="bad">lähin</span> <span class="ok">apteekki?</span>',
+      spRetry: "lähin",
+      spLine2: "Se on aseman vieressä.",
+      spLine3: "Kiitos avusta!",
+      rpAino: "Hei! Miten voin auttaa?",
+      rpMe: "Tarvitsen jotain päänsärkyyn.",
+      rpAino2: "Onko sinulla reseptiä?",
+      wrText: "Hei! Suihku ei toimi <s>meidän</s> <ins>meidän asunnossa</ins>. Vesi on kylmä. Milloin <s>korjaaja</s> <ins>huoltomies</ins> voi tulla? Olen kotona <s>maanantai</s> <ins>maanantaina</ins>."
     },
     sv: {
       hello: "hej",
-      langName: "Swedish",
       greet: "God morgon!",
       topic: "Att uträtta ärenden",
-      floatWord: "bibliotek",
       fcWord: "bibliotek",
-      fcIpa: "/bɪblɪʊˈteːk/",
-      fcEx: "Jag går till <b>biblioteket</b> på lördag.",
+      fcEx: "<b>Biblioteket</b> är öppet i dag.",
+      miniWord: "bibliotek",
+      grTitle: "Mängd: två kaffe, lite vatten",
+      grText: "After numbers and words of amount, Swedish uses the noun without an article: <b>två kaffe</b>, <b>lite vatten</b>.",
+      grEx1: "Kan jag få två kaffe?",
+      grEx2: "Jag vill ha lite vatten.",
+      grEx3: "Jag köper bröd och mjölk.",
       rdTitle: "Ett nytt jobb",
       rdText: "Mari började på ett nytt jobb i måndags. Kontoret ligger nära <mark>järnvägsstationen</mark>, så hon åker tåg till jobbet. Kollegorna är vänliga och de äter lunch tillsammans klockan elva.",
       rdPopW: "järnvägsstation",
       rdQ: "Hur tar sig Mari till jobbet?",
       rdA: "Med buss", rdB: "Med tåg", rdC: "Med cykel",
-      lsTitle: "Utrop på järnvägsstationen",
-      lsQ: "När går tåget?",
-      spPrompt: "Berätta vad du gjorde förra helgen.",
-      spAnswer: "På lördagen gick jag till torget och <u>köpte</u> jordgubbar. På kvällen såg jag en film."
+      tapA: "Kontoret ligger nära", tapW: "järnvägsstationen", tapM: "järnvägsstation = railway station",
+      lsTitle: "Samtal till hälsocentralen",
+      lsQ: "När är Ainos tid?",
+      lsA: "På måndag", lsB: "På torsdag", lsC: "På fredag",
+      spMarked: '<span class="ok">Var</span> <span class="ok">ligger</span> <span class="bad">närmaste</span> <span class="ok">apotek?</span>',
+      spRetry: "närmaste",
+      spLine2: "Det ligger bredvid stationen.",
+      spLine3: "Tack för hjälpen!",
+      rpAino: "Hej! Hur kan jag hjälpa dig?",
+      rpMe: "Jag behöver något mot huvudvärk.",
+      rpAino2: "Har du ett recept?",
+      wrText: "Hej! Duschen fungerar inte <s>i vår</s> <ins>i vår lägenhet</ins>. Vattnet är kallt. När kan <s>reparatören</s> <ins>fastighetsskötaren</ins> komma? Jag är hemma <s>måndag</s> <ins>på måndag</ins>."
     }
   };
 
@@ -237,6 +260,91 @@
     }
     w.innerHTML = html;
   });
+
+  // ---------- Lesson step switcher ----------
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".seg [data-step]"));
+  var stage = document.querySelector(".sc-stage");
+  var autoTimer = null, userPicked = false;
+  function showLessonStep(step, focus) {
+    tabs.forEach(function (b) {
+      var on = b.dataset.step === step;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on) {
+        if (stage) stage.style.setProperty("--stage-c", getComputedStyle(b).getPropertyValue("--c"));
+        if (focus) b.focus();
+        // keep the active tab visible when the bar scrolls sideways on phones
+        var bar = b.parentNode;
+        if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+      }
+    });
+    document.querySelectorAll(".sc-panel").forEach(function (p) { p.hidden = p.dataset.panel !== step; });
+    document.querySelectorAll(".sc-stage [data-step-screen]").forEach(function (p) { p.classList.toggle("active", p.dataset.stepScreen === step); });
+  }
+  function stopAuto() { clearInterval(autoTimer); autoTimer = null; }
+  if (tabs.length) {
+    tabs.forEach(function (b, i) {
+      b.addEventListener("click", function () { userPicked = true; stopAuto(); showLessonStep(b.dataset.step); });
+      b.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault(); userPicked = true; stopAuto();
+        showLessonStep(tabs[(i + d + tabs.length) % tabs.length].dataset.step, true);
+      });
+    });
+    showLessonStep(tabs[0].dataset.step);
+    // Gently cycle through the steps while the section is on screen, until the visitor picks one
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var showcase = document.querySelector(".showcase");
+    if (!reduce && showcase && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !userPicked && !autoTimer) {
+            autoTimer = setInterval(function () {
+              var cur = tabs.findIndex(function (b) { return b.getAttribute("aria-selected") === "true"; });
+              showLessonStep(tabs[(cur + 1) % tabs.length].dataset.step);
+            }, 6000);
+          } else if (!en.isIntersecting) stopAuto();
+        });
+      }, { threshold: 0.5 }).observe(showcase);
+    }
+  }
+
+  // ---------- Daily time → course length ----------
+  // 30 min = 1 new lesson a day, 45 = 1.5, 60+ = 2 (the cap); 182 lessons in the course.
+  var range = document.getElementById("pace-range");
+  function fmtMin(m) {
+    if (m < 60) return m + " min";
+    var h = Math.floor(m / 60), r = m % 60;
+    return r ? h + " h " + r + " min" : h + (h === 1 ? " hour" : " hours");
+  }
+  function setAll(sel, text) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = text; }); }
+  function updatePace() {
+    var m = +range.value;
+    var perDay = Math.min(2, m / 30);
+    var weeks = 182 / (perDay * 7);
+    var weeksTxt = String(Math.round(weeks * 2) / 2).replace(".5", "½");
+    var done = new Date(); done.setDate(done.getDate() + Math.round(weeks * 7));
+    setAll("[data-pace-min]", fmtMin(m));
+    setAll("[data-pace-weeks]", weeksTxt);
+    document.querySelectorAll("[data-pace-date]").forEach(function (el) {
+      el.textContent = el.closest(".phone")
+        ? done.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+        : done.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+    });
+    var lessons = String(perDay).replace(".5", "½");
+    setAll("[data-pace-lessons]", lessons);
+    var extra = Math.max(0, m - 60);
+    var note = document.querySelector(".pace-res [data-pace-lessons] + small");
+    if (note) note.textContent = (perDay === 1 ? "new lesson a day" : "new lessons a day") + (extra ? " + " + extra + " min practice" : "");
+    range.style.setProperty("--fill", ((m - 30) / 90 * 100) + "%");
+    range.setAttribute("aria-valuetext", fmtMin(m) + ", about " + weeksTxt + " weeks to finish the course");
+  }
+  if (range) {
+    range.addEventListener("input", updatePace);
+    range.addEventListener("change", function () { track("pace-" + range.value, "Daily time slider: " + range.value + " min"); });
+    updatePace();
+  }
 
   // "Ready by" = six months from today
   var ready = new Date(); ready.setMonth(ready.getMonth() + 6);
