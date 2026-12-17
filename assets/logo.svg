@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="g31" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5fe0"/><stop offset="1" stop-color="#6a4cf0"/></linearGradient>
+<radialGradient id="l31" cx="85%" cy="0%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="sheen31" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh31" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#050f22" flood-opacity=".35"/></filter>
+<filter id="bl31" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+<clipPath id="c31"><rect width="1024" height="1024" rx="232"/></clipPath>
+</defs>
+<g clip-path="url(#c31)"><rect width="1024" height="1024" fill="url(#g31)"/><rect width="1024" height="1024" fill="url(#l31)"/>
+<g filter="url(#sh31)"><rect x="212.0" y="184.0" width="600.0" height="672.0" rx="115.19999999999999" fill="#e11d74" transform="rotate(-21 512 540)"/><rect x="212.0" y="184.0" width="600.0" height="672.0" rx="115.19999999999999" fill="#f59e0b" transform="rotate(-14 512 540)"/><rect x="212.0" y="184.0" width="600.0" height="672.0" rx="115.19999999999999" fill="#12b5a5" transform="rotate(-7 512 540)"/>
+<rect x="212.0" y="162.4" width="600.0" height="672.0" rx="115.19999999999999" fill="#fff"/>
+<path d="M375.20000000000005 340.0 L512 541.6 L648.8 340.0" fill="none" stroke="#1f5fe0" stroke-width="100.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M512 541.6 V700.0" stroke="#1f5fe0" stroke-width="100.8" stroke-linecap="round"/>
+<circle cx="704.0" cy="270.4" r="40.8" fill="#fecc02"/></g><rect width="1024" height="1024" fill="url(#sheen31)"/></g>
+</svg>
