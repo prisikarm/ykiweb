@@ -2,7 +2,7 @@
 
 Domain: **ykitie.com**
 
-Static landing page for **YKItie**, a mobile app (iOS & Android) that takes learners from **A0 to B1 in six months** to pass the Finnish **YKI** language test. Finnish at launch; Swedish follows after launch.
+Static landing page for **YKItie**, a mobile app (iOS & Android) that takes learners from **A0 to B1 in six months** to pass the Finnish **YKI** language test. In **Finnish or Swedish** (the Swedish track is coming soon).
 
 Learners study **30 minutes to 2 hours a day** (30 min = one lesson). Each lesson has five steps: Words + grammar (8 min) → Read (7) → Listen (7) → Speak (offline, word-by-word feedback, 8) → Write (AI feedback, 5).
 
