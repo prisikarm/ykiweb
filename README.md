@@ -8,22 +8,21 @@ Learners study **30 minutes to 2 hours a day** (30 min = one lesson). Each lesso
 
 The design follows the app's current look (theme colours, step colours, Today path, glow background): see `prisikarm/ykiapp`, `mobile/src/theme/index.ts`.
 
-![App mockups](mockups/ykitie-mockups-fi.png)
+![Landing page](mockups/landing-hero.png)
 
 ## Pages
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page. All app screens (Today, flashcard, grammar, read, listen, speak, role-play, write, progress) are built in HTML/CSS inside it. |
+| `index.html` | The landing page. The app screens are built in HTML/CSS and placed through the page: Today, flashcard and speaking in the hero; grammar, reading, listening, role-play and writing in the lesson switcher; progress next to the daily-time slider. |
 | `privacy.html` | Privacy policy (GDPR). Contact: info@ykitie.com. |
-| `mockups.html` | Design board showing all the screens side by side (loads them from `index.html`). |
 | `assets/styles.css` | Site styles and phone-mockup styles. |
 | `assets/app.js` | FI/SV preview toggle, lesson step switcher, daily-time slider, generated waveform/heatmap, scroll reveal, waitlist. |
-| `mockups/*.png` | Exported mockup images. |
+| `mockups/landing-hero.png` | Screenshot of the landing page, used in this README. |
 
 No build step and no dependencies apart from Google Fonts.
 
-When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number where they're linked in `index.html` and `mockups.html`, so visitors don't get a stale cached copy.
+When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number where they're linked in `index.html` and `privacy.html`, so visitors don't get a stale cached copy.
 
 ## Run locally
 
@@ -31,7 +30,7 @@ When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number wh
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000 (`mockups.html` needs a server because it fetches `index.html`).
+Open http://localhost:8000.
 
 ## Deploy to GitHub Pages
 

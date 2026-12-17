@@ -145,7 +145,7 @@
   // Hide the email link entirely until the waitlist is connected
   if (!canWaitlist) document.querySelectorAll(".notify-link, .text-link[data-waitlist]").forEach(function (el) { el.hidden = true; });
 
-  // ---------- Finnish / Swedish content for the mockups ----------
+  // ---------- Finnish / Swedish content for the app screens ----------
   var T = {
     fi: {
       hello: "hei",
@@ -260,6 +260,13 @@
     }
     w.innerHTML = html;
   });
+
+  // ---------- Hero phones: on narrow screens they scroll sideways; start on the Today screen ----------
+  var heroStage = document.querySelector(".hero-stage"), heroCenter = heroStage && heroStage.querySelector(".phone.center");
+  if (heroStage && heroCenter && heroStage.scrollWidth > heroStage.clientWidth) {
+    var sr = heroStage.getBoundingClientRect(), cr = heroCenter.getBoundingClientRect();
+    heroStage.scrollLeft += (cr.left + cr.width / 2) - (sr.left + sr.width / 2);
+  }
 
   // ---------- Lesson step switcher ----------
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".seg [data-step]"));

@@ -804,9 +804,14 @@ footer > .container > span { display: block; padding-top: 18px; font-size: 12px;
   .container { width: calc(100% - 40px); }
   section { padding: 84px 0; }
   .hero h1 { font-size: clamp(46px, 13vw, 60px); }
-  .hero-stage { height: 470px; }
-  .hero-stage .phone.side { display: none; }
-  .hero-stage .phone.center { --pz: .8; }
+  /* All three hero screens in a swipeable row, the Today screen first in view */
+  .hero-stage {
+    height: 480px; margin: 48px -20px 0; padding: 0 calc(50% - 128px); gap: 16px;
+    justify-content: flex-start; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .hero-stage::-webkit-scrollbar { display: none; }
+  .hero-stage .phone.center, .hero-stage .phone.side { --pz: .8; margin: 0; transform: none; scroll-snap-align: center; }
   .strip .container { grid-template-columns: repeat(2, 1fr); row-gap: 22px; padding: 26px 0 30px; }
   .strip div + div { border-left: 0; }
   .strip div:nth-child(even) { border-left: 1px solid var(--line); }
