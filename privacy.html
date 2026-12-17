@@ -74,7 +74,7 @@
 <section class="legal-hero">
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p>Last updated: 16 December 2026</p>
+    <p>Last updated: 17 December 2026</p>
   </div>
 </section>
 
@@ -87,7 +87,7 @@
         <li>This website sets <strong>no cookies unless you accept them</strong>. If you accept, Google cookies help us understand how the site is used and which of our ads work. We never use your data for ad personalization or remarketing.</li>
         <li>We count visits with GoatCounter, which doesn't identify you or store your IP address.</li>
         <li>If you join the launch waitlist, we keep your email, language and phone type <strong>only to tell you when YKItie launches</strong>.</li>
-        <li>In the <strong>YKItie app</strong>, your progress is stored on your phone. If you have a subscription or lifetime purchase, a backup copy is also kept on our server so you can continue on a new phone; you can turn it off. There's no account, and no ads or tracking.</li>
+        <li>In the <strong>YKItie app</strong>, your progress is stored on your phone. If you have a subscription or lifetime purchase, a backup copy is also kept on our server so you can continue on a new phone; you can turn it off. Anonymous usage statistics are sent only if you agree. There's no account and no ads.</li>
         <li>Texts you send for <strong>writing feedback</strong> go to an AI service to be checked and aren't stored by us. Speech recognition is done by your phone's own speech service.</li>
         <li>We never sell or share your data for marketing. You can ask us to delete it at any time.</li>
       </ul>
@@ -196,15 +196,26 @@
     <p>Payments go through <strong>Google Play</strong> or the <strong>App Store</strong>; we never see your card details. We use <strong>RevenueCat</strong> to check which plan you have (Monthly, Lifetime or the free trial), in the app and, for the progress backup, from our server. RevenueCat receives an anonymous app user ID, your purchase and renewal history, and basic device details such as platform, app version and country. We don't send it your name or email.</p>
     <p><strong>Legal basis:</strong> performing our contract with you (GDPR Article 6(1)(b)).</p>
 
-    <h3>e) What the app doesn't do</h3>
-    <p>No account or sign-in, no advertising, no analytics or tracking SDKs, and no location access. If you email us for support, we use your email only to reply.</p>
+    <h3>e) Usage statistics and crash reports (only if you agree)</h3>
+    <p>On the first screen of the app you can tick <em>Share anonymous usage data</em>; you can change your choice any time in <em>Settings → Share usage data</em>. It's off unless you turn it on. If you agree, the app sends to <strong>PostHog</strong>, on its EU servers (Frankfurt, Germany):</p>
+    <ul>
+      <li>which screens you open, and events such as finishing onboarding (with the daily plan you chose), finishing a lesson step or lesson (lesson, step, score, time spent), finishing a mock test part (score), a card review session, and starting, completing, cancelling or restoring a purchase (plan and price);</li>
+      <li>when the app is opened, closed or updated, and crash reports if the app fails (the error and where in the code it happened);</li>
+      <li>a random ID created by the app, and device details: phone model, operating system and version, app version, language and screen size.</li>
+    </ul>
+    <p>It never includes your texts, what you said, your voice, name or email. PostHog is set not to keep your IP address. We use this only to see how the app is used and fix problems, and keep it for up to 12 months. If you turn it off, the app stops sending data and forgets the random ID.</p>
+    <p><strong>Legal basis:</strong> your consent (GDPR Article 6(1)(a)), which you can withdraw at any time in Settings.</p>
 
-    <h3>f) Who processes app data</h3>
+    <h3>f) What the app doesn't do</h3>
+    <p>No account or sign-in, no advertising, no advertising IDs or tracking across apps, and no location access. If you email us for support, we use your email only to reply.</p>
+
+    <h3>g) Who processes app data</h3>
     <div class="table-scroll">
     <table>
     <thead><tr><th>Provider</th><th>What for</th><th>Data</th></tr></thead>
     <tbody>
     <tr><td>Cloudflare, Inc. (USA)</td><td>Runs our server for writing feedback and the progress backup</td><td>Writing texts in transit; progress backups (paying learners, linked to an anonymous customer ID); daily counters (random install ID, customer ID, hashed IP)</td></tr>
+    <tr><td>PostHog Inc. (USA), EU cloud in Frankfurt</td><td>Usage statistics and crash reports, only if you agree</td><td>App events, random ID, device details</td></tr>
     <tr><td>OpenRouter, Inc. (USA) and the AI hosting provider it routes to (mainly USA, never China)</td><td>Checks your writing</td><td>Writing texts, task and level</td></tr>
     <tr><td>RevenueCat, Inc. (USA)</td><td>Subscription status</td><td>Anonymous app user ID, purchases, basic device details</td></tr>
     <tr><td>Google LLC / Apple Inc.</td><td>App stores and payments; speech recognition when your phone has no offline Finnish</td><td>Purchase data; speech audio</td></tr>
