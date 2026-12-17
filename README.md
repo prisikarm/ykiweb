@@ -2,26 +2,27 @@
 
 Domain: **ykitie.com**
 
-Static landing page for **YKItie**, a mobile app (iOS & Android) that takes learners from **A0 to B1 in six months** to pass the Finnish **YKI** language test, in **Finnish or Swedish**.
+Static landing page for **YKItie**, a mobile app (iOS & Android) that takes learners from **A0 to B1 in six months** to pass the Finnish **YKI** language test. Finnish at launch; Swedish follows after launch.
 
-Each daily lesson is **30 minutes**: Words (spaced-repetition flashcards, 8 min) → Read (7 min) → Listen (7 min) → Speak (AI tutor, 8 min).
+Learners study **30 minutes to 2 hours a day** (30 min = one lesson). Each lesson has five steps: Words + grammar (8 min) → Read (7) → Listen (7) → Speak (offline, word-by-word feedback, 8) → Write (AI feedback, 5).
 
-![App mockups](mockups/ykitie-mockups-fi.png)
+The design follows the app's current look (theme colours, step colours, Today path, glow background): see `prisikarm/ykiapp`, `mobile/src/theme/index.ts`.
+
+![Landing page](mockups/landing-hero.png)
 
 ## Pages
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page. All six app screens are built in HTML/CSS inside it. |
+| `index.html` | The landing page. The app screens are built in HTML/CSS and placed through the page: Today, flashcard and speaking in the hero; grammar, reading, listening, role-play and writing in the lesson switcher; progress next to the daily-time slider. |
 | `privacy.html` | Privacy policy (GDPR). Contact: info@ykitie.com. |
-| `mockups.html` | Design board showing the six screens side by side (loads them from `index.html`). |
 | `assets/styles.css` | Site styles and phone-mockup styles. |
-| `assets/app.js` | FI/SV language toggle, generated waveform/heatmap, scroll reveal. |
-| `mockups/*.png` | Exported mockup images. |
+| `assets/app.js` | FI/SV preview toggle, lesson step switcher, daily-time slider, generated waveform/heatmap, scroll reveal, waitlist. |
+| `mockups/landing-hero.png` | Screenshot of the landing page, used in this README. |
 
 No build step and no dependencies apart from Google Fonts.
 
-When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number where they're linked in `index.html` and `mockups.html`, so visitors don't get a stale cached copy.
+When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number where they're linked in `index.html` and `privacy.html`, so visitors don't get a stale cached copy.
 
 ## Run locally
 
@@ -29,7 +30,7 @@ When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number wh
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000 (`mockups.html` needs a server because it fetches `index.html`).
+Open http://localhost:8000.
 
 ## Deploy to GitHub Pages
 
@@ -48,7 +49,9 @@ The site uses [GoatCounter](https://www.goatcounter.com): free, open source, no 
 | page views | Visitors and pages, plus referrers, countries, devices (automatic) |
 | `download-ios-hero` / `download-ios-cta` | App Store button, top of page / bottom of page |
 | `download-android-hero` / `download-android-cta` | Google Play button, top / bottom |
-| `trial-click-pricing` | “Start 3-day free trial” in the pricing card |
+| `trial-click-pricing` | “Start 3-day free trial” on the Monthly card |
+| `lifetime-click-pricing` | “Get lifetime access” on the Lifetime card |
+| `pace-<minutes>` | Visitor set the daily-time slider, e.g. `pace-60` |
 | `nav-get-app` | “Get the app” in the top menu |
 | `lang-fi` / `lang-sv` | Visitor switched the language preview (interest in Finnish vs Swedish) |
 
