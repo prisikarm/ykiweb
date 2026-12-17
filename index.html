@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=202612171640">
+  <link rel="stylesheet" href="assets/styles.css?v=202612171650">
   <script type="application/ld+json" id="yki-faq-jsonld">
 {
   "@context": "https://schema.org",
@@ -104,7 +104,7 @@
       "name": "Can I take the YKI test in Swedish?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Yes. Swedish is one of Finland's two official languages, and a Swedish YKI certificate at level 3 or higher counts for citizenship just like a Finnish one. YKItie launches with Finnish; a Swedish track follows after launch.</p>"
+        "text": "<p>Yes. Swedish is one of Finland's two official languages, and a Swedish YKI certificate at level 3 or higher counts for citizenship just like a Finnish one. YKItie has a Finnish track, and a Swedish track is coming soon in the same app.</p>"
       }
     },
     {
@@ -186,8 +186,12 @@
   <div class="container">
     <div class="hero-copy">
       <p class="hero-kicker">YKItie · YKI test prep</p>
+      <div class="lang-toggle hero-lang" role="group" aria-label="Choose language">
+        <button type="button" data-lang="fi" aria-pressed="true"><span class="flag fi"></span>Suomi</button>
+        <button type="button" data-lang="sv" aria-pressed="false"><span class="flag sv"></span>Svenska <em>Coming soon</em></button>
+      </div>
       <h1>From <span class="hl" data-t="hello">hei</span> to B1.<br><span class="soft">In six months.</span></h1>
-      <p class="lede">One focused lesson a day, from 30 minutes. Words, reading, listening, speaking and writing, built around Finland's <strong>YKI</strong> language test.</p>
+      <p class="lede">One focused lesson a day, from 30 minutes. Words, reading, listening, speaking and writing, built around Finland's <strong>YKI</strong> language test, in <strong>Finnish</strong> or <strong>Swedish</strong> (coming soon).</p>
       <div class="stores">
         <a class="store" href="#" data-store="ios" data-where="hero" aria-label="Download on the App Store (coming soon)">
           <svg><use href="#i-apple"/></svg>
@@ -300,7 +304,7 @@
       <p>Each day follows the same rhythm, so you never have to plan what to study. Open the app, press start, and work through the steps in order.</p>
       <div class="lang-toggle" role="group" aria-label="Preview language">
         <button type="button" data-lang="fi" aria-pressed="true"><span class="flag fi"></span>Suomi</button>
-        <button type="button" data-lang="sv" aria-pressed="false"><span class="flag sv"></span>Svenska <em>soon</em></button>
+        <button type="button" data-lang="sv" aria-pressed="false"><span class="flag sv"></span>Svenska <em>Coming soon</em></button>
       </div>
     </div>
 
@@ -619,7 +623,7 @@
       </details>
       <details class="reveal">
         <summary>Can I take the YKI test in Swedish?</summary>
-        <div class="guide-answer"><p>Yes. Swedish is one of Finland's two official languages, and a Swedish YKI certificate at level 3 or higher counts for citizenship just like a Finnish one. YKItie launches with Finnish; a Swedish track follows after launch.</p></div>
+        <div class="guide-answer"><p>Yes. Swedish is one of Finland's two official languages, and a Swedish YKI certificate at level 3 or higher counts for citizenship just like a Finnish one. YKItie has a Finnish track, and a Swedish track is coming soon in the same app.</p></div>
       </details>
       <details class="reveal">
         <summary>How do I register for the YKI test?</summary>
@@ -671,6 +675,7 @@
       <li>Mock YKI tests</li>
       <li>Works offline</li>
       <li>Progress and readiness tracking</li>
+      <li>Finnish, with Swedish coming soon</li>
     </ul>
   </div>
 </section>
@@ -697,7 +702,7 @@
       </details>
       <details class="reveal">
         <summary>Finnish or Swedish?</summary>
-        <p>YKItie launches with Finnish, the language most people in Finland speak. A Swedish track follows after launch on the same app. If you'd like Swedish, join the email list and choose Swedish, and we'll tell you when it's ready.</p>
+        <p>Both count for the YKI test and for Finnish citizenship, so pick the one that fits your life. The Finnish track is ready, and the Swedish track is coming soon in the same app. If you'd like Swedish, join the email list and choose Swedish, and we'll tell you the day it's ready.</p>
       </details>
       <details class="reveal">
         <summary>What if I miss a day?</summary>
@@ -794,7 +799,7 @@
   </div>
 </dialog>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/app.js?v=202612171640"></script>
+<script src="assets/app.js?v=202612171650"></script>
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
   <p>We'd like to use Google cookies to measure our ads and understand how visitors use this site. No ad personalization, no selling data. <a href="privacy.html#cookies">Learn more</a></p>
   <div class="consent-actions">
@@ -802,6 +807,6 @@
     <button type="button" class="consent-btn" data-consent="granted">Accept</button>
   </div>
 </div>
-<script src="assets/consent.js?v=202612171640"></script>
+<script src="assets/consent.js?v=202612171650"></script>
 </body>
 </html>
