@@ -232,6 +232,30 @@ section { padding: 140px 0; position: relative; }
 .sc-stage .phone { grid-area: 1 / 1; --pz: .9; transition: opacity .55s var(--ease), transform .7s var(--ease); }
 .sc-stage .phone:not(.active) { opacity: 0; transform: translateY(18px) scale(.97); pointer-events: none; }
 
+/* ---------- The course ---------- */
+.course { padding-bottom: 0; }
+.stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.stage { background: var(--snow); border-radius: 30px; padding: 32px 30px 28px; display: flex; flex-direction: column; }
+.stage-top { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.stage .lvl { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 16px; background: #e3ebff; color: var(--blue); }
+.stage h3 { font-size: 28px; letter-spacing: -.035em; line-height: 1.1; margin-top: 24px; }
+.stage h3 + p { color: var(--muted); font-size: 16.5px; line-height: 1.5; margin-top: 10px; }
+.stage ul { list-style: none; padding: 0; margin: 22px 0 24px; }
+.stage li { display: flex; align-items: baseline; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; font-weight: 600; }
+.stage li span { flex: none; min-width: 58px; font-size: 13.5px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stage li span::before { content: "Week "; }
+.stage-end { display: flex; align-items: center; gap: 10px; margin-top: auto; font-size: 15px; font-weight: 600; color: var(--blue); }
+.stage-end svg { width: 20px; height: 20px; flex: none; }
+.stage.goal { background: var(--brand); color: #fff; }
+.stage.goal .lvl { background: #fff; color: var(--indigo); }
+.stage.goal .stage-top, .stage.goal h3 + p, .stage.goal li span { color: rgba(255, 255, 255, .88); }
+.stage.goal li { border-color: rgba(255, 255, 255, .24); }
+.stage.goal .stage-end { color: #fff; }
+.course-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+.course-why > div { padding: 0 30px; }
+.course-why h3 { font-size: 20px; letter-spacing: -.025em; }
+.course-why p { color: var(--muted); font-size: 16px; line-height: 1.5; margin-top: 6px; }
+
 /* ---------- Features (bento) ---------- */
 .features { background: var(--snow); }
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
@@ -318,16 +342,6 @@ section { padding: 140px 0; position: relative; }
 .pace-res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
 .pace-res b { display: block; font-size: 26px; letter-spacing: -.035em; font-weight: 700; font-variant-numeric: tabular-nums; }
 .pace-res small { font-size: 13px; color: var(--muted); line-height: 1.3; display: block; }
-
-.timeline { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 22px; }
-.timeline li { display: flex; gap: 18px; align-items: flex-start; }
-.timeline .lvl {
-  width: 48px; height: 48px; border-radius: 14px; flex: none; display: grid; place-items: center;
-  font-weight: 800; font-size: 16px; background: #eef3ff; color: var(--blue);
-}
-.timeline .lvl.goal { background: var(--brand); color: #fff; }
-.timeline h3 { font-size: 19px; letter-spacing: -.02em; }
-.timeline p { color: var(--muted); font-size: 15.5px; margin-top: 3px; }
 
 /* ---------- YKI (dark) ---------- */
 .yki { background: linear-gradient(180deg, var(--deep) 0%, var(--deep-2) 100%); color: #fff; overflow: hidden; }
@@ -796,6 +810,9 @@ footer > .container > span { display: block; padding-top: 18px; font-size: 12px;
   .hero-stage { height: 520px; margin-top: 56px; }
   .hero-stage .phone.center { --pz: .86; }
   .hero-stage .phone.side { --pz: .7; margin-top: 80px; }
+  .stages, .course-why { grid-template-columns: 1fr; }
+  .course-why { gap: 28px; margin-top: 40px; }
+  .course-why > div { padding: 0 6px; }
   .showcase { grid-template-columns: 1fr; gap: 40px; margin-top: 44px; }
   .sc-copy { min-height: 0; text-align: center; }
   .sc-panel ul { justify-content: center; }
