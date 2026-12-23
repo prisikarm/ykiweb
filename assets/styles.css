@@ -232,6 +232,14 @@ section { padding: 140px 0; position: relative; }
 .sc-stage .phone { grid-area: 1 / 1; --pz: .9; transition: opacity .55s var(--ease), transform .7s var(--ease); }
 .sc-stage .phone:not(.active) { opacity: 0; transform: translateY(18px) scale(.97); pointer-events: none; }
 
+/* ---------- Built for YKI ---------- */
+.built { padding-bottom: 0; }
+.built-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.built-card { border: 1px solid var(--line); border-radius: 26px; padding: 30px 26px; }
+.built-card b { display: block; font-size: 36px; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; color: var(--blue); }
+.built-card h3 { font-size: 20px; letter-spacing: -.025em; margin-top: 16px; }
+.built-card p { color: var(--muted); font-size: 16px; line-height: 1.5; margin-top: 8px; }
+
 /* ---------- The course ---------- */
 .course { padding-bottom: 0; }
 .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -799,7 +807,7 @@ footer > .container > span { display: block; padding-top: 18px; font-size: 12px;
   .bento { grid-template-columns: repeat(2, 1fr); }
   .t-words { grid-column: span 2; }
   .t-dark, .t-read, .t-mock, .t-streak { grid-column: span 1; }
-  .yki-grid { grid-template-columns: repeat(2, 1fr); }
+  .yki-grid, .built-grid { grid-template-columns: repeat(2, 1fr); }
   .pace { overflow: hidden; }
 .pace .container { gap: 48px; }
 }
@@ -854,7 +862,7 @@ footer > .container > span { display: block; padding-top: 18px; font-size: 12px;
   .pace-ctl { padding: 22px 20px; }
   .pace-res b { font-size: 21px; }
   .pace-visual .phone { --pz: .8; }
-  .yki-grid { grid-template-columns: 1fr; }
+  .yki-grid, .built-grid { grid-template-columns: 1fr; }
   .yki-band { padding: 24px; }
   .levels span { width: 38px; height: 38px; }
   .plans { grid-template-columns: 1fr; }
