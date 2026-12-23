@@ -151,7 +151,7 @@
           if (res.ok) {
             pass = { pass: r.pass, expires: r.expires };
             store.set("ykitie-mock-pass", pass);
-            store.del("ykitie-mock-check-used"); // perhaps another person; the relay knows
+            store.del("ykitie-mock-checks"); // perhaps another person; the relay knows
             track(`mock-signup-${marketing ? "marketing" : "only"}`);
           } else problem = res.status === 429 ? "limit" : r.error === "email" || r.error === "captcha" ? r.error : "other";
         } catch (err) { problem = "other"; }
@@ -698,9 +698,11 @@
       h("details", {}, h("summary", {}, "In English"), h("div", { class: "ex-text" }, m.en))));
   }
 
-  /* AI feedback: the text goes to YKItie's relay only when the learner asks for it. One check per person:
-     the relay counts it, and the browser only remembers it to show the right text. */
-  const checkUsed = () => !!store.get("ykitie-mock-check-used");
+  /* AI feedback: the text goes to YKItie's relay only when the learner asks for it. The relay counts
+     each person's free checks (WEB_PERSON_LIMIT); the browser only remembers them to show the right text. */
+  const CHECKS = 3;
+  const checksLeft = () => CHECKS - (store.get("ykitie-mock-checks") || 0);
+  const setChecksUsed = (n) => { store.set("ykitie-mock-checks", n); document.querySelectorAll(".ex-fb").forEach((el) => el.refresh()); };
   async function getFeedback(task, text) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 60000);
@@ -727,37 +729,33 @@
     const box = h("div", { class: "ex-fb", "aria-live": "polite" });
     s.feedback = s.feedback || [];
     const offer = (message) => {
-      if (checkUsed()) {
-        box.replaceChildren(h("p", {}, "You've used your free AI check. Get more writing checks and mock tests in the YKItie app."), appLink("mock-cta-check"),
+      if (checksLeft() <= 0) {
+        box.replaceChildren(h("p", {}, "You've used your free AI checks. The YKItie app has more mock tests, with AI checks of your writing."), appLink("mock-cta-check"),
           h("p", { class: "ex-muted" }, "You can still compare this text with the model answer and use the checklist below."));
         return;
       }
       const b = button("Get AI feedback", async () => {
         if (!(await gate())) return;
-        if (!(await ask("Use your free AI check?", "You have one free check. Use it on this text?", "Check this text", "Not now"))) return;
         b.disabled = true;
         b.textContent = "Checking your text…";
         try {
           const f = await getFeedback(task, s.texts[i]);
           s.feedback[i] = f;
           save();
-          store.set("ykitie-mock-check-used", true);
           track(`mock-feedback-${lang}`);
-          box.replaceChildren(...feedbackView(f));
-          document.querySelectorAll(".ex-fb").forEach((el) => { if (el !== box) el.refresh(); });
+          setChecksUsed(CHECKS - checksLeft() + 1);
         } catch (e) {
           if (e.message === "used") {
-            store.set("ykitie-mock-check-used", true);
-            document.querySelectorAll(".ex-fb").forEach((el) => el.refresh());
+            setChecksUsed(CHECKS);
             return;
           }
-          offer(e.message === "limit" ? "AI feedback is busy today. You still have your free check: try again tomorrow, or compare your text with the model answer."
+          offer(e.message === "limit" ? "AI feedback is busy today. This didn't use up a check. Try again tomorrow, or compare your text with the model answer."
             : e.message === "pass" ? "Your access has ended. Press the button and enter your email again."
             : "Feedback isn't available right now. Try again in a moment, or compare your text with the model answer.");
         }
       });
       box.replaceChildren(...(message ? [h("p", {}, message)] : []), b,
-        h("p", { class: "ex-muted" }, "One free check per person, for one of your texts. Your text is sent to an AI service for checking. We don't store it. Leave out personal details. ", h("a", { href: "privacy.html#mock-test", target: "_blank" }, "Privacy")));
+        h("p", { class: "ex-muted" }, `${plural(checksLeft(), "free check", "free checks")} left. Your text is sent to an AI service for checking. We don't store it. Leave out personal details. `, h("a", { href: "privacy.html#mock-test", target: "_blank" }, "Privacy")));
     };
     box.refresh = () => { if (s.feedback[i]) box.replaceChildren(...feedbackView(s.feedback[i])); else offer(); };
     box.refresh();
@@ -770,7 +768,7 @@
     writing() {
       const s = saved[lang].writing;
       review("writing", [h("div", { class: "ex-score" }, h("h1", {}, "Writing: check your texts"),
-        h("p", { class: "ex-muted" }, "In the real test, trained assessors read your texts. Here you can get AI feedback on one text, compare with a model answer and check yourself.")),
+        h("p", { class: "ex-muted" }, "In the real test, trained assessors read your texts. Here you can get AI feedback, compare with a model answer and check yourself.")),
       ...tests[lang].parts.writing.tasks.map((t, i) => h("section", { class: "ex-card ex-item" }, h("h2", {}, `Text ${i + 1}`), h("p", { class: "ex-muted" }, t.task_en),
         h("div", {}, h("strong", {}, `Your text · ${plural(words(s.texts[i]), "word", "words")}`), h("div", { class: "ex-text", lang }, s.texts[i].trim() || "(empty)")),
         s.texts[i].trim() && feedbackBox(t, i, s), model(t.model), checklist(t.checklist, s.ticks[i])))]);
