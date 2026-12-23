@@ -255,7 +255,7 @@
   const speakingMinutes = (part) => Math.ceil(part.tasks.reduce((n, t) => n + t.prep_seconds + t.answer_seconds + 15, 0) / 60);
 
   function partInfo(kind, part) {
-    if (kind === "writing") return `${part.minutes} minutes · ${part.tasks.length} texts`;
+    if (kind === "writing") return `${part.minutes} minutes · ${part.tasks.length} texts · AI correction`;
     if (kind === "speaking") return `About ${speakingMinutes(part)} minutes · ${part.tasks.length} tasks`;
     return `${part.minutes} minutes · ${questionCount(kind, part)} questions`;
   }
@@ -323,7 +323,7 @@
   const RULES = {
     reading: ["Each text has its own page. You can go back and change your answers.", "No dictionary or translator, as in the real test."],
     listening: ["Use headphones if you can.", "You can play each recording twice. You can't pause it.", "Read the questions before you press play."],
-    writing: ["Write all three texts. You can move between them.", "There is no spell-check, and no dictionary or translator.", "Letters such as ä and ö have their own buttons if your keyboard doesn't have them."],
+    writing: ["Write all three texts. You can move between them.", "When you finish, AI can correct each text for you.", "There is no spell-check, and no dictionary or translator.", "Letters such as ä and ö have their own buttons if your keyboard doesn't have them."],
     speaking: ["Find a quiet place and use headphones with a microphone if you can.", "Each task gives you time to prepare, then time to speak. A sound tells you when to start and stop.", "You can't go back to an earlier task.", "Your answers are recorded only in this browser tab, so that you can listen to them afterwards."],
   };
 
@@ -718,11 +718,20 @@
       return await res.json();
     } finally { clearTimeout(timer); }
   }
-  function feedbackView(f) {
-    const score = (label, n) => h("span", {}, `${label} `, h("strong", {}, `${n}/4`));
-    return [h("p", {}, f.summary), h("div", { class: "ex-actions" }, score("Task", f.scores.task), score("Grammar", f.scores.grammar), score("Vocabulary", f.scores.vocabulary)),
-      f.corrections.length > 0 && h("ul", {}, f.corrections.map((c) => h("li", {}, h("div", { lang }, h("del", {}, c.original), " → ", h("ins", {}, c.fixed)), h("div", { class: "ex-muted" }, c.why)))),
-      h("p", { class: "ex-muted" }, "Written by AI, which can make mistakes. Not an official YKI score.")].filter(Boolean);
+  // The learner's text with each correction applied, as in the app (mobile/src/ai/writeFeedback.ts).
+  const correctedText = (text, corrections) => corrections.reduce((t, c) => t.replace(c.original, () => c.fixed), text);
+  const SCORE = ["Not yet", "Needs work", "Getting there", "Good", "Excellent"];
+  function feedbackView(f, text) {
+    const score = (label, n) => h("span", {}, `${label}: `, h("strong", {}, `${SCORE[n]} (${n}/4)`));
+    return [h("h3", {}, "Feedback"), h("p", {}, f.summary),
+      h("div", { class: "ex-actions" }, score("Task", f.scores.task), score("Grammar", f.scores.grammar), score("Vocabulary", f.scores.vocabulary)),
+      ...(f.corrections.length ? [
+        h("h3", {}, "Corrections"),
+        h("ul", {}, f.corrections.map((c) => h("li", {}, h("div", { lang }, h("del", {}, c.original), " → ", h("ins", {}, c.fixed)), h("div", { class: "ex-muted" }, c.why)))),
+        h("h3", {}, "Your text, corrected"),
+        h("div", { class: "ex-text ex-fixed", lang }, correctedText(text, f.corrections)),
+      ] : [h("p", { class: "ok" }, "✓ No mistakes found.")]),
+      h("p", { class: "ex-muted" }, "Written by AI, which can make mistakes. Not an official YKI score.")];
   }
   const appLink = (event) => h("div", {}, h("a", { class: "m-btn", href: "index.html#download", "data-event": event }, "See the YKItie app"));
   function feedbackBox(task, i, s) {
@@ -734,7 +743,7 @@
           h("p", { class: "ex-muted" }, "You can still compare this text with the model answer and use the checklist below."));
         return;
       }
-      const b = button("Get AI feedback", async () => {
+      const b = button("Correct my text with AI", async () => {
         if (!(await gate())) return;
         b.disabled = true;
         b.textContent = "Checking your text…";
@@ -757,7 +766,7 @@
       box.replaceChildren(...(message ? [h("p", {}, message)] : []), b,
         h("p", { class: "ex-muted" }, `${plural(checksLeft(), "free check", "free checks")} left. Your text is sent to an AI service for checking. We don't store it. Leave out personal details. `, h("a", { href: "privacy.html#mock-test", target: "_blank" }, "Privacy")));
     };
-    box.refresh = () => { if (s.feedback[i]) box.replaceChildren(...feedbackView(s.feedback[i])); else offer(); };
+    box.refresh = () => { if (s.feedback[i]) box.replaceChildren(...feedbackView(s.feedback[i], s.texts[i])); else offer(); };
     box.refresh();
     return box;
   }
@@ -768,7 +777,7 @@
     writing() {
       const s = saved[lang].writing;
       review("writing", [h("div", { class: "ex-score" }, h("h1", {}, "Writing: check your texts"),
-        h("p", { class: "ex-muted" }, "In the real test, trained assessors read your texts. Here you can get AI feedback, compare with a model answer and check yourself.")),
+        h("p", { class: "ex-muted" }, "In the real test, trained assessors read your texts. Here AI can correct your texts, and you can compare them with a model answer and check yourself.")),
       ...tests[lang].parts.writing.tasks.map((t, i) => h("section", { class: "ex-card ex-item" }, h("h2", {}, `Text ${i + 1}`), h("p", { class: "ex-muted" }, t.task_en),
         h("div", {}, h("strong", {}, `Your text · ${plural(words(s.texts[i]), "word", "words")}`), h("div", { class: "ex-text", lang }, s.texts[i].trim() || "(empty)")),
         s.texts[i].trim() && feedbackBox(t, i, s), model(t.model), checklist(t.checklist, s.ticks[i])))]);
