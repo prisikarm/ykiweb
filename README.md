@@ -16,13 +16,14 @@ The design follows the app's current look (theme colours, step colours, Today pa
 |---|---|
 | `index.html` | The landing page. The app screens are built in HTML/CSS and placed through the page: Today, flashcard and speaking in the hero; grammar, reading, listening, role-play and writing in the lesson switcher; progress next to the daily-time slider. |
 | `privacy.html` | Privacy policy (GDPR). Contact: info@ykitie.com. |
+| `terms.html` | Terms of use for the app, linked from its Settings and paywall and from the store listings (`ykitie.com/terms`). |
 | `assets/styles.css` | Site styles and phone-mockup styles. |
 | `assets/app.js` | FI/SV preview toggle, lesson step switcher, daily-time slider, generated waveform/heatmap, scroll reveal, waitlist. |
 | `mockups/landing-hero.png` | Screenshot of the landing page, used in this README. |
 
 No build step and no dependencies apart from Google Fonts.
 
-When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number where they're linked in `index.html` and `privacy.html`, so visitors don't get a stale cached copy.
+When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number where they're linked in `index.html`, `privacy.html` and `terms.html`, so visitors don't get a stale cached copy.
 
 ## Run locally
 
@@ -60,7 +61,7 @@ The site uses [GoatCounter](https://www.goatcounter.com): free, open source, no 
 
 ### Google Tag Manager
 
-Container `GTM-MH88VLHT` loads on `index.html` and `privacy.html`, using **Google Consent Mode v2**: everything defaults to `denied`. A banner (`assets/consent.js`) asks for consent, and a “Cookie settings” footer link reopens it. `analytics_storage` becomes `granted` only after the visitor clicks Accept. Advertising consent stays denied.
+Container `GTM-MH88VLHT` loads on `index.html`, `privacy.html` and `terms.html`, using **Google Consent Mode v2**: everything defaults to `denied`. A banner (`assets/consent.js`) asks for consent, and a “Cookie settings” footer link reopens it. `analytics_storage` becomes `granted` only after the visitor clicks Accept. Advertising consent stays denied.
 
 Every site event is also pushed to the dataLayer as `{ event: "ykitie_event", event_name: "<name>" }` (same names as in the table above), plus `consent_granted` / `consent_denied`. In GTM, create a Custom Event trigger on `ykitie_event` and use a Data Layer Variable `event_name`.
 
