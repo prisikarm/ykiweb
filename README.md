@@ -19,6 +19,7 @@ The design follows the app's current look (theme colours, step colours, Today pa
 | `terms.html` | Terms of use for the app, linked from its Settings and paywall and from the store listings (`ykitie.com/terms`). |
 | `mock-test.html` | Free mock test in the browser (Finnish and Swedish): reading, listening, writing with AI feedback, speaking. Code in `assets/mock.js` and `assets/mock.css`, content in `mock/`. See below. |
 | `assets/styles.css` | Site styles and phone-mockup styles. |
+| `assets/mock-widget.js` | Link to the free mock test in the corner of `index.html`, `privacy.html` and `terms.html`. Once closed, it stays hidden in that browser. |
 | `assets/app.js` | FI/SV preview toggle, lesson step switcher, daily-time slider, generated waveform/heatmap, scroll reveal, waitlist. |
 | `mockups/landing-hero.png` | Screenshot of the landing page, used in this README. |
 
@@ -35,7 +36,7 @@ python3 ../ykiapp/content/tools/build_web_mock.py mock
 ```
 
 - Answers are kept in the visitor's browser (`ykitie-mock-*` in local storage). Speaking recordings stay in the tab's memory.
-- AI feedback goes to the app's relay, path `/web/write-feedback` (see `relay/README.md` in `ykiapp`). It only works from ykitie.com and allows one check per email address, plus daily caps. If it fails, the page says so, and the model answer and checklist still work.
+- AI feedback goes to the app's relay, path `/web/write-feedback` (see `relay/README.md` in `ykiapp`). It only works from ykitie.com and allows 3 checks per email address, plus daily caps. If it fails, the page says so, and the model answer and checklist still work.
 - To test feedback locally, run `node relay/dev-server.mjs` in `ykiapp` and serve this site on port 8000.
 - Before the first part, visitors enter their email, can tick marketing consent (optional) and solve a Cloudflare Turnstile captcha. The relay (`/web/start`) checks the captcha, saves the email and returns a pass for 30 days. The emails are in Cloudflare D1; see `relay/README.md` in `ykiapp` for how to list, unsubscribe and delete people.
 - The captcha's site key is `CAPTCHA_KEY` in `assets/mock.js`. It works only on ykitie.com; on localhost the page uses Cloudflare's test key.
@@ -50,7 +51,7 @@ python3 ../ykiapp/content/tools/build_web_mock.py mock
 | `mock-done-<part>-<language>` / `mock-done-all-<language>` | Finished a part / all four |
 | `mock-feedback-<language>` | Got AI feedback on a text |
 | `mock-want-web-yes` / `mock-want-web-no` | Would they use the whole course on a computer? |
-| `mock-cta-home` / `mock-cta-<part>` | Clicked “See the YKItie app” (`mock-cta-check`: after using the free AI check) |
+| `mock-cta-home` / `mock-cta-<part>` | Clicked “See the YKItie app” (`mock-cta-check`: after using the free AI checks) |
 
 ## Run locally
 

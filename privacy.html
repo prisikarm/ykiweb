@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=202612232100">
+  <link rel="stylesheet" href="assets/styles.css?v=202612240100">
   <style>
     .legal-hero { background: var(--snow); padding: 96px 0 56px; text-align: center; }
     .legal-hero h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 800; letter-spacing: -.05em; }
@@ -128,13 +128,13 @@
     <p>Like every website, loading this page means your browser sends your IP address and browser details to the servers that deliver it. This site is hosted on <strong>GitHub Pages</strong>, and its fonts are loaded from <strong>Google Fonts</strong>. These providers may log this technical data for security and to run their services. We don't receive or use these logs.</p>
 
     <h3 id="mock-test">e) Free mock test</h3>
-    <p>To start the mock test, you enter your <strong>email address</strong> and pass a security check. You don't need an account or a password. We save your email, the test language and the time on our server at <strong>Cloudflare</strong>. We use the email to open the test and to give each person one free AI writing check. If you didn't agree to marketing, we don't email you, and we delete the address once 30 days have passed since you last signed up (the deletion runs when the next person signs up).</p>
+    <p>To start the mock test, you enter your <strong>email address</strong> and pass a security check. You don't need an account or a password. We save your email, the test language and the time on our server at <strong>Cloudflare</strong>. We use the email to open the test and to give each person 3 free AI writing checks. If you didn't agree to marketing, we don't email you, and we delete the address once 30 days have passed since you last signed up (the deletion runs when the next person signs up).</p>
     <p><strong>Marketing emails.</strong> Only if you tick the box, we also use your email to send you YKI tips, news and offers from YKItie. We save when you agreed and to which text. The box is optional, and the test is the same without it. You can withdraw your consent at any time with the unsubscribe link in an email or by writing to <a href="mailto:info@ykitie.com">info@ykitie.com</a>. We keep the address until you do.</p>
     <p><strong>Security check.</strong> The form uses <strong>Cloudflare Turnstile</strong> to tell people from bots. It loads only when the form opens, and it processes technical data such as your IP address and browser details.</p>
     <p>Your answers, texts, results and the AI feedback you got are saved <strong>only in your browser</strong> (local storage), so that you can continue later. You can delete them with <strong>Delete my answers and start again</strong> on the mock test page, or in your browser settings.</p>
     <p><strong>Speaking answers</strong> are recorded only if you allow the microphone. The recording stays in the open browser tab so that you can listen to it. It is never sent to us or anyone else, and it disappears when you close or reload the page.</p>
-    <p><strong>AI writing feedback.</strong> Only when you press <strong>Get AI feedback</strong>, the page sends that text, the task and the test language to our server on <strong>Cloudflare</strong>, which forwards them to <strong>OpenRouter</strong> and an AI hosting provider, in the same way as in the app (section 7c). Each person can have one text checked. We don't store your texts. Please leave out personal details such as your full name or address.</p>
-    <p>To stop misuse, our server counts sign-ups and feedback requests per day. It counts per IP address and per email address, and both are stored in these counters only as one-way hashes. We keep the hash of your email address so that the free AI check can be used only once. After you sign up, your browser keeps a signed access code for 30 days. It is sent with your text when you ask for feedback.</p>
+    <p><strong>AI writing feedback.</strong> Only when you press <strong>Get AI feedback</strong>, the page sends that text, the task and the test language to our server on <strong>Cloudflare</strong>, which forwards them to <strong>OpenRouter</strong> and an AI hosting provider, in the same way as in the app (section 7c). Each person can have 3 texts checked. We don't store your texts. Please leave out personal details such as your full name or address.</p>
+    <p>To stop misuse, our server counts sign-ups and feedback requests per day. It counts per IP address and per email address, and both are stored in these counters only as one-way hashes. We keep the hash of your email address so that nobody gets more than their 3 free AI checks. After you sign up, your browser keeps a signed access code for 30 days. It is sent with your text when you ask for feedback.</p>
     <p>We count with GoatCounter how many people sign up, start and finish each part, use the feedback, or answer the question about using YKItie on a computer. Your email, answers and texts are not included. If you accepted cookies, these events also go to Google Analytics.</p>
     <p><strong>Legal basis:</strong> providing the service you asked for (GDPR Article 6(1)(b)); marketing emails rely on your consent (Article 6(1)(a)); the security check, the daily limits and the anonymous counts rely on our legitimate interest in preventing abuse and improving the test (Article 6(1)(f)).</p>
 
@@ -177,7 +177,7 @@
 
     <h2 id="cookies">6. Cookies</h2>
     <p>Without your consent, this website sets no cookies. If you accept cookies, Google Analytics and Google Ads set the cookies described in section 2c. You can withdraw consent at any time via <a href="#" data-cookie-settings>Cookie settings</a>; you can also delete existing cookies in your browser settings.</p>
-    <p>The site also saves two small settings in your browser's local storage: your cookie choice, and the language you last previewed (Finnish or Swedish), so the page remembers them on your next visit. These never leave your device, and you can clear them in your browser settings at any time. If you use the free mock test, it also saves your answers, the test language, your reply to its question about using a computer, and the access code described in section 2e. The access code is sent to our server when you ask for AI feedback.</p>
+    <p>The site also saves three small settings in your browser's local storage: your cookie choice, the language you last previewed (Finnish or Swedish), and whether you closed the link to the free mock test, so the page remembers them on your next visit. These never leave your device, and you can clear them in your browser settings at any time. If you use the free mock test, it also saves your answers, the test language, your reply to its question about using a computer, and the access code described in section 2e. The access code is sent to our server when you ask for AI feedback.</p>
 
     <h2 id="app">7. The YKItie app</h2>
     <p>This section covers the YKItie app for Android and iPhone. Sections 1, 5 and 8 apply to the app too.</p>
@@ -281,5 +281,6 @@
   </div>
 </div>
 <script src="assets/consent.js?v=202612171720"></script>
+<script src="assets/mock-widget.js?v=202612240100"></script>
 </body>
 </html>
