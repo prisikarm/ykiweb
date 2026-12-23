@@ -17,13 +17,40 @@ The design follows the app's current look (theme colours, step colours, Today pa
 | `index.html` | The landing page. The app screens are built in HTML/CSS and placed through the page: Today, flashcard and speaking in the hero; grammar, reading, listening, role-play and writing in the lesson switcher; progress next to the daily-time slider. |
 | `privacy.html` | Privacy policy (GDPR). Contact: info@ykitie.com. |
 | `terms.html` | Terms of use for the app, linked from its Settings and paywall and from the store listings (`ykitie.com/terms`). |
+| `mock-test.html` | Free mock test in the browser (Finnish and Swedish): reading, listening, writing with AI feedback, speaking. Code in `assets/mock.js` and `assets/mock.css`, content in `mock/`. See below. |
 | `assets/styles.css` | Site styles and phone-mockup styles. |
 | `assets/app.js` | FI/SV preview toggle, lesson step switcher, daily-time slider, generated waveform/heatmap, scroll reveal, waitlist. |
 | `mockups/landing-hero.png` | Screenshot of the landing page, used in this README. |
 
 No build step and no dependencies apart from Google Fonts.
 
-When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number where they're linked in `index.html`, `privacy.html` and `terms.html`, so visitors don't get a stale cached copy.
+When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number where they're linked in `index.html`, `privacy.html`, `terms.html` and `mock-test.html`, so visitors don't get a stale cached copy.
+
+## Free mock test
+
+`mock-test.html` is the course's Mock YKI 1 (week 22), laid out for a computer because the Finnish and Swedish YKI tests are taken on one from 2027. Don't edit `mock/` by hand. It is built from the app's repository:
+
+```bash
+python3 ../ykiapp/content/tools/build_web_mock.py mock
+```
+
+- Answers are kept in the visitor's browser (`ykitie-mock-*` in local storage). Speaking recordings stay in the tab's memory.
+- AI feedback goes to the app's relay, path `/web/write-feedback` (see `relay/README.md` in `ykiapp`). It only works from ykitie.com and allows one check per email address, plus daily caps. If it fails, the page says so, and the model answer and checklist still work.
+- To test feedback locally, run `node relay/dev-server.mjs` in `ykiapp` and serve this site on port 8000.
+- Before the first part, visitors enter their email, can tick marketing consent (optional) and solve a Cloudflare Turnstile captcha. The relay (`/web/start`) checks the captcha, saves the email and returns a pass for 30 days. The emails are in Cloudflare D1; see `relay/README.md` in `ykiapp` for how to list, unsubscribe and delete people.
+- The captcha's site key is `CAPTCHA_KEY` in `assets/mock.js`. It works only on ykitie.com; on localhost the page uses Cloudflare's test key.
+- The form only guards the page. The test files in `mock/` are public, like everything on this site. AI feedback is guarded on the server.
+- `?lang=sv` opens the Swedish test.
+
+| Event | Meaning |
+|---|---|
+| `nav-mock-test` / `yki-mock-test` | Clicked through from the landing page's menu / YKI section |
+| `mock-signup-marketing` / `mock-signup-only` | Entered an email with / without marketing consent |
+| `mock-start-<part>-<language>` | Began a part, e.g. `mock-start-reading-fi` |
+| `mock-done-<part>-<language>` / `mock-done-all-<language>` | Finished a part / all four |
+| `mock-feedback-<language>` | Got AI feedback on a text |
+| `mock-want-web-yes` / `mock-want-web-no` | Would they use the whole course on a computer? |
+| `mock-cta-home` / `mock-cta-<part>` | Clicked “See the YKItie app” (`mock-cta-check`: after using the free AI check) |
 
 ## Run locally
 
