@@ -658,7 +658,7 @@
     const { body, nav } = frame(kind, { sub: "Your results" });
     body.append(h("div", { class: "ex-in" }, content,
       h("div", { class: "ex-card ex-item" }, h("h2", {}, "Want more mock tests?"),
-        h("p", {}, `They're in the YKItie app, with AI checks of your writing and a full ${LANGUAGE[lang]} course from zero to B1.`),
+        h("p", {}, `The YKItie app has four more full tests and two mini tests, with AI checks of your writing and a full ${LANGUAGE[lang]} course from zero to B1.`),
         appLink(`mock-cta-${kind}`))));
     nav.append(h("div", { class: "ex-tabs" }), button("Do this part again", async () => {
       if (!(await ask("Do this part again?", `Your answers${kind === "writing" ? " and AI feedback" : ""} in this part will be deleted.`, "Start again", "Keep them"))) return;
@@ -730,7 +730,7 @@
     s.feedback = s.feedback || [];
     const offer = (message) => {
       if (checksLeft() <= 0) {
-        box.replaceChildren(h("p", {}, "You've used your free AI checks. The YKItie app has more mock tests, with AI checks of your writing."), appLink("mock-cta-check"),
+        box.replaceChildren(h("p", {}, "You've used your free AI checks. The YKItie app has four more full mock tests, with AI checks of your writing."), appLink("mock-cta-check"),
           h("p", { class: "ex-muted" }, "You can still compare this text with the model answer and use the checklist below."));
         return;
       }
