@@ -379,6 +379,8 @@ section { padding: 140px 0; position: relative; }
 .yki-band a { color: #fff; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .yki-band a svg { width: 12px; height: 12px; }
 .yki-band a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.yki-band a.btn { background: #fff; color: var(--blue); }
+.yki-band a.btn:hover { text-decoration: none; }
 .levels { display: flex; gap: 6px; }
 .levels span { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; background: rgba(255, 255, 255, .14); font-size: 15px; }
 .levels span.target { background: var(--yellow); color: var(--navy); }
