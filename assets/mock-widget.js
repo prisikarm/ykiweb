@@ -14,7 +14,7 @@
   box.setAttribute("aria-label", "Free YKI mock test");
   box.innerHTML =
     '<a href="mock-test.html"><span class="mw-icon" aria-hidden="true">📝</span>' +
-    "<span><b>Free YKI mock test</b><small>Finnish or Swedish, on your computer</small></span></a>" +
+    "<span><b>Free YKI mock test</b><small>Finnish or Swedish</small></span></a>" +
     '<button type="button" aria-label="Close">✕</button>';
   box.querySelector("a").addEventListener("click", function () { track("widget-mock-test"); });
   box.querySelector("button").addEventListener("click", function () {
