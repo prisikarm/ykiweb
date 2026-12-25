@@ -118,6 +118,14 @@
     if (store) {
       var os = store.dataset.store, where = store.dataset.where || "page";
       track("download-" + os + "-" + where, "Download " + (os === "ios" ? "App Store" : "Google Play") + " (" + where + ")");
+      // Google Ads conversion: "Google Play click"
+      if (os === "android") {
+        try {
+          if (typeof window.gtag === "function") {
+            window.gtag("event", "conversion", { send_to: "AW-18571950570/2968CIj0w9QdEOrz5ZdF", value: 1.0, currency: "EUR", transport_type: "beacon" });
+          }
+        } catch (e) { /* never break the link for analytics */ }
+      }
       if (store.getAttribute("href") === "#") {
         e.preventDefault();
         if (canWaitlist) openWaitlist("download-" + os + "-" + where);

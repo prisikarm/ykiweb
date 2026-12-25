@@ -93,6 +93,16 @@ Container `GTM-MH88VLHT` loads on `index.html`, `privacy.html` and `terms.html`,
 
 Every site event is also pushed to the dataLayer as `{ event: "ykitie_event", event_name: "<name>" }` (same names as in the table above), plus `consent_granted` / `consent_denied`. In GTM, create a Custom Event trigger on `ykitie_event` and use a Data Layer Variable `event_name`.
 
+### Google Ads conversions
+
+Sent straight from the site code with the Google tag `AW-18571950570`, not through Tag Manager. Don't add the same conversions in GTM, or they are counted twice.
+
+| Conversion | When | Code |
+|---|---|---|
+| Mock test sign-up | The relay accepted the email that opens the free mock test | `assets/mock.js` |
+| Google Play click | Click on any Google Play link | `assets/app.js` |
+| Sign-up | Joined the iPhone waitlist | `assets/app.js` |
+
 ## Launch waitlist (email collection)
 
 The Google Play buttons link to the live Android app. The App Store link is still a placeholder, so the App Store buttons, the plan buttons (on iPhone only) and the “Get an email when the iPhone app is out” links open a **waitlist form** for the iPhone launch. It asks for an email and Finnish or Swedish, plus a required consent checkbox. It also records which button opened it.
