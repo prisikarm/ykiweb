@@ -86,7 +86,7 @@
     <div class="summary">
       <h2>The short version</h2>
       <ul>
-        <li>This website sets <strong>no cookies unless you accept them</strong>. If you accept, Google cookies help us understand how the site is used and which of our ads work. We never use your data for ad personalization or remarketing.</li>
+        <li>This website sets <strong>no cookies unless you accept them</strong>. If you accept, Google cookies and PostHog statistics help us understand how the site is used and which of our ads work. We never use your data for ad personalization or remarketing.</li>
         <li>We count visits with GoatCounter, which doesn't identify you or store your IP address.</li>
         <li>If you join the launch waitlist, we keep your email, language and phone type <strong>only to tell you when YKItie launches</strong>.</li>
         <li>In the <strong>YKItie app</strong>, your progress is stored on your phone. If you have a subscription or lifetime purchase, a backup copy is also kept on our server so you can continue on a new phone; you can turn it off. Anonymous usage statistics are sent only if you agree. There's no account and no ads.</li>
@@ -118,10 +118,11 @@
     <p>We use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a> to count page views and clicks on buttons, such as the Download and language buttons. GoatCounter <strong>doesn't use cookies</strong>, doesn't store IP addresses, and doesn't build profiles of individual visitors. It records the page, the referring website, a rough location (country), and your browser, operating system and screen size, and shows these to us only as totals.</p>
     <p><strong>Legal basis:</strong> our legitimate interest (GDPR Article 6(1)(f)) in understanding how many people visit the site and which features interest them, done in a way that doesn't identify you.</p>
 
-    <h3>c) Google Analytics and Google Ads measurement (only if you accept cookies)</h3>
+    <h3>c) Google Analytics, Google Ads measurement and PostHog (only if you accept cookies)</h3>
     <p>We use <strong>Google Tag Manager</strong> and the <strong>Google tag</strong> to run <strong>Google Analytics</strong> and <strong>Google Ads conversion measurement</strong>. When you first visit, a banner asks whether you accept these cookies. Until you click <em>Accept</em>, nothing is stored on your device. Google runs in its cookieless "consent mode", which sends only limited signals without identifiers. Ad personalization (remarketing) stays switched off whatever you choose.</p>
     <p>If you accept, Google Analytics sets cookies, such as <code>_ga</code> and <code>_ga_*</code>, that let us see how visitors move through the site, for example which pages they view and which buttons they click. This involves a pseudonymous identifier and data like your browser, device and approximate location.</p>
     <p>If you came to this site from one of our Google ads and then join the launch list, enter your email to start the free mock test, or click through to Google Play, Google Ads records that this happened (a “conversion”), so we can see which ads work. If you accepted cookies, Google Ads uses cookies such as <code>_gcl_au</code> for this. We don't send your email address or any other form contents to Google.</p>
+    <p>If you accept, we also use <strong>PostHog</strong>, on its EU servers (Frankfurt, Germany). It records which pages you view, which buttons you click, which website or ad campaign you came from, your browser, operating system, device type, language and screen size, and an approximate location. It keeps a random ID in your browser's local storage, not in a cookie, so that we can see that several actions belong to the same visit. PostHog doesn't load at all until you accept. It is set not to keep your IP address, and we never send it your email address, answers or texts. If you decline later, the random ID is deleted. The YKItie app uses its own random ID, and we don't connect the two.</p>
     <p><strong>Legal basis:</strong> your consent (GDPR Article 6(1)(a), and section 205 of the Finnish Act on Electronic Communications Services for cookies). You can change your choice at any time with the <a href="#" data-cookie-settings>Cookie settings</a> link at the bottom of every page.</p>
 
     <h3>d) Technical data when you load the site</h3>
@@ -135,7 +136,7 @@
     <p><strong>Speaking answers</strong> are recorded only if you allow the microphone. The recording stays in the open browser tab so that you can listen to it. It is never sent to us or anyone else, and it disappears when you close or reload the page.</p>
     <p><strong>AI writing feedback.</strong> Only when you press <strong>Get AI feedback</strong>, the page sends that text, the task and the test language to our server on <strong>Cloudflare</strong>, which forwards them to <strong>OpenRouter</strong> and an AI hosting provider, in the same way as in the app (section 7c). Each person can have 3 texts checked. We don't store your texts. Please leave out personal details such as your full name or address.</p>
     <p>To stop misuse, our server counts sign-ups and feedback requests per day. It counts per IP address and per email address, and both are stored in these counters only as one-way hashes. We keep the hash of your email address so that nobody gets more than their 3 free AI checks. After you sign up, your browser keeps a signed access code for 30 days. It is sent with your text when you ask for feedback.</p>
-    <p>We count with GoatCounter how many people sign up, start and finish each part, use the feedback, or answer the question about using YKItie on a computer. Your email, answers and texts are not included. If you accepted cookies, these events also go to Google Analytics.</p>
+    <p>We count with GoatCounter how many people sign up, start and finish each part, use the feedback, or answer the question about using YKItie on a computer. Your email, answers and texts are not included. If you accepted cookies, these events also go to Google Analytics and PostHog.</p>
     <p><strong>Legal basis:</strong> providing the service you asked for (GDPR Article 6(1)(b)); marketing emails rely on your consent (Article 6(1)(a)); the security check, the daily limits and the anonymous counts rely on our legitimate interest in preventing abuse and improving the test (Article 6(1)(f)).</p>
 
     <h2>3. Who processes your data</h2>
@@ -149,6 +150,7 @@
           <tr><td>Cloudflare, Inc. (USA)</td><td>Runs our server and database for the mock test, and its security check</td><td>Email, marketing consent and test language; writing texts in transit; daily counters (hashed); technical data for the security check</td></tr>
           <tr><td>OpenRouter, Inc. (USA) and the AI hosting provider it routes to (mainly USA, never China)</td><td>Checks your writing in the mock test, only when you ask</td><td>Writing texts and task</td></tr>
           <tr><td>GitHub, Inc. (USA)</td><td>Website hosting</td><td>Technical request data</td></tr>
+          <tr><td>PostHog Inc. (USA), EU cloud in Frankfurt</td><td>Website statistics, only if you accept cookies</td><td>Pages and clicks, the site or campaign you came from, random ID, browser and device details</td></tr>
           <tr><td>Google LLC / Google Ireland Ltd</td><td>Web fonts, Tag Manager, Analytics and Google Ads conversion measurement (cookies only with your consent)</td><td>Technical request data; usage data, ad-click and conversion data, and cookie identifiers if you accept</td></tr>
         </tbody>
       </table>
@@ -160,6 +162,7 @@
       <li><strong>Waitlist data:</strong> until we've sent the launch announcement, and no longer than 12 months after launch, or until you unsubscribe or ask us to delete it, whichever comes first.</li>
       <li><strong>Visitor statistics (GoatCounter):</strong> kept as anonymous totals, which can't be linked back to you.</li>
       <li><strong>Google Analytics:</strong> cookies expire after up to 2 years. Data in Google Analytics is kept for <span class="ph">[14]</span> months.</li>
+      <li><strong>PostHog (website):</strong> up to 12 months. The random ID stays in your browser until you decline in Cookie settings or clear your browser data.</li>
     </ul>
 
     <h2>5. Your rights</h2>
@@ -176,8 +179,8 @@
     <p>You also have the right to lodge a complaint with the Finnish supervisory authority, the <a href="https://tietosuoja.fi/en" rel="noopener">Office of the Data Protection Ombudsman</a> (Tietosuojavaltuutetun toimisto), or with the authority in your own EU country.</p>
 
     <h2 id="cookies">6. Cookies</h2>
-    <p>Without your consent, this website sets no cookies. If you accept cookies, Google Analytics and Google Ads set the cookies described in section 2c. You can withdraw consent at any time via <a href="#" data-cookie-settings>Cookie settings</a>; you can also delete existing cookies in your browser settings.</p>
-    <p>The site also saves three small settings in your browser's local storage: your cookie choice, the language you last previewed (Finnish or Swedish), and whether you closed the link to the free mock test, so the page remembers them on your next visit. These never leave your device, and you can clear them in your browser settings at any time. If you use the free mock test, it also saves your answers, the test language, your reply to its question about using a computer, and the access code described in section 2e. The access code is sent to our server when you ask for AI feedback.</p>
+    <p>Without your consent, this website sets no cookies. If you accept cookies, Google Analytics and Google Ads set the cookies described in section 2c, and PostHog saves a random ID in your browser's local storage. You can withdraw consent at any time via <a href="#" data-cookie-settings>Cookie settings</a>; you can also delete existing cookies in your browser settings.</p>
+    <p>The site also saves three small settings in your browser's local storage: your cookie choice (including whether it covers PostHog), the language you last previewed (Finnish or Swedish), and whether you closed the link to the free mock test, so the page remembers them on your next visit. These never leave your device, and you can clear them in your browser settings at any time. If you use the free mock test, it also saves your answers, the test language, your reply to its question about using a computer, and the access code described in section 2e. The access code is sent to our server when you ask for AI feedback.</p>
 
     <h2 id="app">7. The YKItie app</h2>
     <p>This section covers the YKItie app for Android and iPhone. Sections 1, 5 and 8 apply to the app too.</p>
@@ -274,13 +277,14 @@
   })();
 </script>
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
-  <p>We'd like to use Google cookies to measure our ads and understand how visitors use this site. No ad personalization, no selling data. <a href="privacy.html#cookies">Learn more</a></p>
+  <p>We'd like to use Google cookies and PostHog statistics to measure our ads and understand how visitors use this site. No ad personalization, no selling data. <a href="privacy.html#cookies">Learn more</a></p>
   <div class="consent-actions">
     <button type="button" class="consent-btn ghost" data-consent="denied">Decline</button>
     <button type="button" class="consent-btn" data-consent="granted">Accept</button>
   </div>
 </div>
-<script src="assets/consent.js?v=202612171720"></script>
-<script src="assets/mock-widget.js?v=202612240500"></script>
+<script src="assets/posthog.js?v=202612252230"></script>
+<script src="assets/consent.js?v=202612252230"></script>
+<script src="assets/mock-widget.js?v=202612252230"></script>
 </body>
 </html>

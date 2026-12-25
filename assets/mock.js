@@ -37,11 +37,12 @@
   const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-  /* ---------- Statistics: GoatCounter (no cookies) and the dataLayer, like assets/app.js ---------- */
+  /* ---------- Statistics: GoatCounter (no cookies), the dataLayer and PostHog, like assets/app.js ---------- */
   if (!LOCAL) {
     document.head.append(h("script", { async: true, src: "https://gc.zgo.at/count.js", "data-goatcounter": "https://polku.goatcounter.com/count" }));
   }
   function track(name) {
+    if (window.ykitiePosthog) window.ykitiePosthog.event(name); // after consent only
     try { if (window.dataLayer) window.dataLayer.push({ event: "ykitie_event", event_name: name, event_label: name }); } catch (e) { /* statistics must never break the test */ }
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) { /* same */ }
   }

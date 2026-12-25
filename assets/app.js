@@ -15,8 +15,9 @@
     document.head.appendChild(gc);
   }
 
-  // Send a named event, e.g. "download-ios-hero", to GoatCounter and Google Tag Manager.
+  // Send a named event, e.g. "download-ios-hero", to GoatCounter, Google Tag Manager and (after consent) PostHog.
   function track(name, title) {
+    if (window.ykitiePosthog) window.ykitiePosthog.event(name);
     // Google Tag Manager: every event is also pushed to the dataLayer as event "ykitie_event"
     // with event_name, e.g. { event: "ykitie_event", event_name: "download-ios-hero" }.
     try { if (window.dataLayer) window.dataLayer.push({ event: "ykitie_event", event_name: name, event_label: title || name }); } catch (e) {}
