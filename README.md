@@ -2,7 +2,7 @@
 
 Domain: **ykitie.com**
 
-Static landing page for **YKItie**, a mobile app (iOS & Android) that is a complete course from **A0 to B1 in six months** for the Finnish **YKI** language test. The page sells the course (182 lessons in order), not loose exercises. In **Finnish or Swedish** (the Swedish track is coming soon).
+Static landing page for **YKItie**, a mobile app (iOS & Android) that is a complete course from **A0 to B1 in six months** for the Finnish **YKI** language test. The page sells the course (182 lessons in order), not loose exercises. In **Finnish or Swedish**.
 
 Learners study **30 minutes to 2 hours a day** (30 min = one lesson). Each lesson has five steps: Words + grammar (8 min) → Read (7) → Listen (7) → Speak (word-by-word feedback, 8) → Write (AI feedback, 5).
 
@@ -77,7 +77,7 @@ The site uses [GoatCounter](https://www.goatcounter.com): free, open source, no 
 |---|---|
 | page views | Visitors and pages, plus referrers, countries, devices (automatic) |
 | `download-ios-hero` / `download-ios-cta` | App Store button, top of page / bottom of page |
-| `download-android-hero` / `download-android-cta` | Google Play button, top / bottom |
+| `download-android-hero` / `download-android-cta` / `download-android-waitlist` | Google Play button, top / bottom / link in the waitlist form |
 | `trial-click-pricing` | “Start 3-day free trial” on the Monthly card |
 | `lifetime-click-pricing` | “Get lifetime access” on the Lifetime card |
 | `pace-<minutes>` | Visitor set the daily-time slider, e.g. `pace-60` |
@@ -95,16 +95,16 @@ Every site event is also pushed to the dataLayer as `{ event: "ykitie_event", ev
 
 ## Launch waitlist (email collection)
 
-While the store links are placeholders, the Download buttons, the “Start 3-day free trial” button and a “Get launch updates by email” link open a **waitlist form**. It asks for an email, Finnish or Swedish, and iPhone or Android, plus a required consent checkbox. It also records which button opened it.
+The Google Play buttons link to the live Android app. The App Store link is still a placeholder, so the App Store buttons, the plan buttons (on iPhone only) and the “Get an email when the iPhone app is out” links open a **waitlist form** for the iPhone launch. It asks for an email and Finnish or Swedish, plus a required consent checkbox. It also records which button opened it.
 
 Signups go to [Formspree](https://formspree.io) (the free plan takes 50 a month). Each one is emailed to you and can be exported as CSV.
 
 **Setup:** create a form on Formspree, copy its ID (the part after `/f/`), set `FORMSPREE_ID` near the top of `assets/app.js`, and push. While it's empty, buttons show a “coming soon” toast and the email link is hidden.
 
-**At launch:** set the real store URLs in the `href` of each `class="store"` link. Buttons with a real link go straight to the store.
+**At the iPhone launch:** set the App Store URL in the `href` of each `data-store="ios"` link, remove the `waitForIos` check in `assets/app.js`, and update the waitlist text in `index.html`. Buttons with a real link go straight to the store.
 
 ## TODO before launch
 
-- Replace the `href="#"` store links (search for `class="store"`) with real App Store / Google Play URLs.
+- Replace the `href="#"` App Store links (search for `data-store="ios"`) with the real URL.
 - Use official Apple / Google badge artwork per their brand guidelines.
 - Terms page (footer link is still a placeholder).

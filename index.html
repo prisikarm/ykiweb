@@ -106,7 +106,7 @@
       "name": "Can I take the YKI test in Swedish?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Yes. Swedish is one of Finland's two official languages, and a Swedish YKI certificate at level 3 or higher counts for citizenship just like a Finnish one. YKItie has a Finnish track, and a Swedish track is coming soon in the same app.</p>"
+        "text": "<p>Yes. Swedish is one of Finland's two official languages, and a Swedish YKI certificate at level 3 or higher counts for citizenship just like a Finnish one. YKItie has a Finnish track and a Swedish track in the same app.</p>"
       }
     },
     {
@@ -193,7 +193,7 @@
         <span id="hero-pick-label">I want to learn:</span>
         <div class="lang-toggle hero-lang" role="group" aria-labelledby="hero-pick-label">
           <button type="button" data-lang="fi" aria-pressed="true"><span class="flag fi"></span>Finnish</button>
-          <button type="button" data-lang="sv" aria-pressed="false"><span class="flag sv"></span>Swedish <em>Coming soon</em></button>
+          <button type="button" data-lang="sv" aria-pressed="false"><span class="flag sv"></span>Swedish</button>
         </div>
       </div>
       <h1>From <span class="hl" data-t="hello">hei</span> to B1.<br><span class="soft">In six months.</span></h1>
@@ -203,12 +203,12 @@
           <svg><use href="#i-apple"/></svg>
           <span><small>Download on the</small><strong>App Store</strong></span>
         </a>
-        <a class="store" href="#" data-store="android" data-where="hero" aria-label="Get it on Google Play (coming soon)">
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.ykitie.app" data-store="android" data-where="hero" aria-label="Get it on Google Play">
           <svg><use href="#i-gplay"/></svg>
           <span><small>GET IT ON</small><strong>Google Play</strong></span>
         </a>
       </div>
-      <button type="button" class="text-link" data-waitlist="hero-email">Get launch updates by email <svg><use href="#i-chev"/></svg></button>
+      <button type="button" class="text-link" data-waitlist="hero-email">Get an email when the iPhone app is out <svg><use href="#i-chev"/></svg></button>
     </div>
 
     <div class="hero-stage">
@@ -379,7 +379,7 @@
       <p>Open the app, press start and follow the steps.</p>
       <div class="lang-toggle" role="group" aria-label="Preview language">
         <button type="button" data-lang="fi" aria-pressed="true"><span class="flag fi"></span>Finnish</button>
-        <button type="button" data-lang="sv" aria-pressed="false"><span class="flag sv"></span>Swedish <em>Coming soon</em></button>
+        <button type="button" data-lang="sv" aria-pressed="false"><span class="flag sv"></span>Swedish</button>
       </div>
     </div>
 
@@ -700,7 +700,7 @@
       </details>
       <details class="reveal">
         <summary>Can I take the YKI test in Swedish?</summary>
-        <div class="guide-answer"><p>Yes. Swedish is one of Finland's two official languages, and a Swedish YKI certificate at level 3 or higher counts for citizenship just like a Finnish one. YKItie has a Finnish track, and a Swedish track is coming soon in the same app.</p></div>
+        <div class="guide-answer"><p>Yes. Swedish is one of Finland's two official languages, and a Swedish YKI certificate at level 3 or higher counts for citizenship just like a Finnish one. YKItie has a Finnish track and a Swedish track in the same app.</p></div>
       </details>
       <details class="reveal">
         <summary>How do I register for the YKI test?</summary>
@@ -753,7 +753,7 @@
       <li>Five full mock YKI tests and two mini tests</li>
       <li>Lessons you can download and study offline</li>
       <li>Progress and readiness tracking</li>
-      <li>Finnish, with Swedish coming soon</li>
+      <li>Finnish and Swedish in the same app</li>
     </ul>
   </div>
 </section>
@@ -788,7 +788,7 @@
       </details>
       <details class="reveal">
         <summary>Finnish or Swedish?</summary>
-        <p>Both count for the YKI test and for Finnish citizenship, so pick the one that fits your life. The Finnish track is ready, and the Swedish track is coming soon in the same app. If you'd like Swedish, join the email list and choose Swedish, and we'll tell you the day it's ready.</p>
+        <p>Both count for the YKI test and for Finnish citizenship, so pick the one that fits your life. Both tracks are in the same app.</p>
       </details>
       <details class="reveal">
         <summary>What if I miss a day?</summary>
@@ -819,12 +819,12 @@
         <svg><use href="#i-apple"/></svg>
         <span><small>Download on the</small><strong>App Store</strong></span>
       </a>
-      <a class="store" href="#" data-store="android" data-where="cta" aria-label="Get it on Google Play (coming soon)">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.ykitie.app" data-store="android" data-where="cta" aria-label="Get it on Google Play">
         <svg><use href="#i-gplay"/></svg>
         <span><small>GET IT ON</small><strong>Google Play</strong></span>
       </a>
     </div>
-    <button type="button" class="notify-link" data-waitlist="cta-email">Not ready to download? <u>Get launch updates by email</u></button>
+    <button type="button" class="notify-link" data-waitlist="cta-email">On iPhone? <u>Get an email when the app is out</u></button>
   </div>
 </section>
 
@@ -850,9 +850,9 @@
 <dialog class="waitlist" id="waitlist" aria-labelledby="wl-title">
   <button type="button" class="wl-close" data-close aria-label="Close">✕</button>
   <div class="wl-body" data-step="form">
-    <span class="wl-badge">Launching soon</span>
+    <span class="wl-badge">iPhone app coming soon</span>
     <h2 id="wl-title">Be first to start learning</h2>
-    <p class="wl-lede">YKItie isn't in the stores yet. Leave your email and we'll tell you the day it launches.</p>
+    <p class="wl-lede">YKItie is <a href="https://play.google.com/store/apps/details?id=com.ykitie.app" data-store="android" data-where="waitlist"><u>on Google Play</u></a> now. Leave your email and we'll tell you the day the iPhone app is out.</p>
     <form id="wl-form" novalidate>
       <label class="wl-field">
         <span>Email</span>
@@ -863,31 +863,27 @@
         <label><input type="radio" name="language" value="Finnish" checked><span><i class="flag fi"></i>Finnish</span></label>
         <label><input type="radio" name="language" value="Swedish"><span><i class="flag sv"></i>Swedish</span></label>
       </fieldset>
-      <fieldset class="wl-seg">
-        <legend>My phone</legend>
-        <label><input type="radio" name="platform" value="iOS" checked><span>iPhone</span></label>
-        <label><input type="radio" name="platform" value="Android"><span>Android</span></label>
-      </fieldset>
+      <input type="hidden" name="platform" value="iOS">
       <input type="hidden" name="source" value="">
       <input type="text" name="_gotcha" class="wl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="wl-consent">
         <input type="checkbox" name="consent" value="yes" required>
-        <span>Email me when YKItie launches. I can unsubscribe anytime. See the <a href="#" data-privacy>privacy note</a>.</span>
+        <span>Email me when YKItie launches on iPhone. I can unsubscribe anytime. See the <a href="#" data-privacy>privacy note</a>.</span>
       </label>
       <p class="wl-error" role="alert" hidden></p>
       <button type="submit" class="btn wl-submit">Notify me at launch</button>
     </form>
-    <p class="wl-privacy" hidden id="wl-privacy-note">We only use your email to tell you when YKItie launches. It's stored with our form provider (Formspree) and never sold or shared. Want it deleted? Just reply to any email from us. <a href="privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p>
+    <p class="wl-privacy" hidden id="wl-privacy-note">We only use your email to tell you when YKItie launches on iPhone. It's stored with our form provider (Formspree) and never sold or shared. Want it deleted? Just reply to any email from us. <a href="privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p>
   </div>
   <div class="wl-body wl-done" data-step="done" hidden>
     <div class="wl-check">✓</div>
     <h2>You're on the list!</h2>
-    <p class="wl-lede">We'll email you as soon as YKItie is in the App Store and Google Play. <span data-t="hello">hei</span> for now!</p>
+    <p class="wl-lede">We'll email you as soon as YKItie is in the App Store. <span data-t="hello">hei</span> for now!</p>
     <button type="button" class="btn wl-submit" data-close>Back to the site</button>
   </div>
 </dialog>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/app.js?v=202612171720"></script>
+<script src="assets/app.js?v=202612251300"></script>
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
   <p>We'd like to use Google cookies to measure our ads and understand how visitors use this site. No ad personalization, no selling data. <a href="privacy.html#cookies">Learn more</a></p>
   <div class="consent-actions">
