@@ -6,6 +6,7 @@
   try { if (localStorage.getItem(KEY) === "closed") return; } catch (e) { /* storage unavailable */ }
 
   function track(name) {
+    if (window.ykitiePosthog) window.ykitiePosthog.event(name); // after consent only
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) { /* never break the page for analytics */ }
   }
 

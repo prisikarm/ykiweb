@@ -25,7 +25,7 @@ The design follows the app's current look (theme colours, step colours, Today pa
 
 No build step and no dependencies apart from Google Fonts.
 
-When you change `assets/styles.css` or `assets/app.js`, bump the `?v=` number where they're linked in `index.html`, `privacy.html`, `terms.html` and `mock-test.html`, so visitors don't get a stale cached copy.
+When you change `assets/styles.css` or a script in `assets/`, bump the `?v=` number where they're linked in `index.html`, `privacy.html`, `terms.html` and `mock-test.html`, so visitors don't get a stale cached copy.
 
 ## Free mock test
 
@@ -92,6 +92,12 @@ The site uses [GoatCounter](https://www.goatcounter.com): free, open source, no 
 Container `GTM-MH88VLHT` loads on `index.html`, `privacy.html` and `terms.html`, using **Google Consent Mode v2**: everything defaults to `denied`. A banner (`assets/consent.js`) asks for consent, and a “Cookie settings” footer link reopens it. `analytics_storage` becomes `granted` only after the visitor clicks Accept. Advertising consent stays denied.
 
 Every site event is also pushed to the dataLayer as `{ event: "ykitie_event", event_name: "<name>" }` (same names as in the table above), plus `consent_granted` / `consent_denied`. In GTM, create a Custom Event trigger on `ykitie_event` and use a Data Layer Variable `event_name`.
+
+### PostHog
+
+`assets/posthog.js` sends page views and the site events to the app's PostHog project (403804, https://eu.posthog.com). It loads only after the visitor clicks Accept, and only on ykitie.com. Website events have `$lib` = `web`; the app's have `posthog-react-native`. Event names are the same as in the table above, except that all store buttons send one event, `store_clicked`, with `store` (`google_play` / `app_store`) and `placement` (`hero`, `cta`, `waitlist`). Session recording, autocapture and surveys are off. Visitors who accepted the older, Google-only banner are not counted until they accept again in Cookie settings.
+
+Ads are told apart by the `utm_source`, `utm_medium` and `utm_campaign` tags on their links. GoatCounter shows the same campaigns without needing consent.
 
 ### Google Ads conversions
 
