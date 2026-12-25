@@ -153,6 +153,12 @@
             store.set("ykitie-mock-pass", pass);
             store.del("ykitie-mock-checks"); // perhaps another person; the relay knows
             track(`mock-signup-${marketing ? "marketing" : "only"}`);
+            // Google Ads conversion: "Mock test sign-up" (only after the relay accepted the email; the email itself is not sent)
+            try {
+              if (typeof window.gtag === "function") {
+                window.gtag("event", "conversion", { send_to: "AW-18571950570/Z-eVCIX0w9QdEOrz5ZdF", value: 1.0, currency: "EUR" });
+              }
+            } catch (e) { /* never break the sign-up for analytics */ }
           } else problem = res.status === 429 ? "limit" : r.error === "email" || r.error === "captcha" ? r.error : "other";
         } catch (err) { problem = "other"; }
         send.disabled = false;
