@@ -58,12 +58,10 @@
   function showStep(step) {
     dlg.querySelectorAll("[data-step]").forEach(function (el) { el.hidden = el.dataset.step !== step; });
   }
-  function openWaitlist(source, platform) {
+  function openWaitlist(source) {
     showStep("form");
     form.reset();
     setRadio("language", currentLang());
-    if (platform) setRadio("platform", platform);
-    else if (/android/i.test(navigator.userAgent)) setRadio("platform", "Android");
     form.elements.source.value = source;
     form.querySelector(".wl-error").hidden = true;
     form.elements.email.removeAttribute("aria-invalid");
@@ -122,7 +120,7 @@
       track("download-" + os + "-" + where, "Download " + (os === "ios" ? "App Store" : "Google Play") + " (" + where + ")");
       if (store.getAttribute("href") === "#") {
         e.preventDefault();
-        if (canWaitlist) openWaitlist("download-" + os + "-" + where, os === "ios" ? "iOS" : "Android");
+        if (canWaitlist) openWaitlist("download-" + os + "-" + where);
         else toast((os === "ios" ? "App Store" : "Google Play") + " launch coming soon. Thanks for your interest!");
       }
       return;
@@ -137,8 +135,10 @@
     var t = e.target.closest("[data-track]");
     if (t) {
       track(t.dataset.track);
-      if (canWaitlist && t.dataset.track === "trial-click-pricing") { e.preventDefault(); openWaitlist("trial-pricing"); }
-      if (canWaitlist && t.dataset.track === "lifetime-click-pricing") { e.preventDefault(); openWaitlist("lifetime-pricing"); }
+      // The iPhone app isn't out yet, so iPhone visitors get the waitlist. Everyone else goes to the store buttons (#download).
+      var waitForIos = canWaitlist && /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (waitForIos && t.dataset.track === "trial-click-pricing") { e.preventDefault(); openWaitlist("trial-pricing"); }
+      if (waitForIos && t.dataset.track === "lifetime-click-pricing") { e.preventDefault(); openWaitlist("lifetime-pricing"); }
     }
   });
 
