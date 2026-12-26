@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=202612240500">
+  <link rel="stylesheet" href="assets/styles.css?v=202612261200">
   <script type="application/ld+json" id="yki-faq-jsonld">
 {
   "@context": "https://schema.org",
@@ -856,24 +856,24 @@
     <form id="wl-form" novalidate>
       <label class="wl-field">
         <span>Email</span>
-        <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <input type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
       </label>
       <fieldset class="wl-seg">
         <legend>I want to learn</legend>
         <label><input type="radio" name="language" value="Finnish" checked><span><i class="flag fi"></i>Finnish</span></label>
         <label><input type="radio" name="language" value="Swedish"><span><i class="flag sv"></i>Swedish</span></label>
       </fieldset>
-      <input type="hidden" name="platform" value="iOS">
       <input type="hidden" name="source" value="">
-      <input type="text" name="_gotcha" class="wl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <!-- When you change this text, raise WAITLIST_CONSENT in assets/app.js: the version is saved with each consent. -->
       <label class="wl-consent">
         <input type="checkbox" name="consent" value="yes" required>
         <span>Email me when YKItie launches on iPhone. I can unsubscribe anytime. See the <a href="#" data-privacy>privacy note</a>.</span>
       </label>
+      <div id="wl-captcha" class="wl-captcha"></div>
       <p class="wl-error" role="alert" hidden></p>
       <button type="submit" class="btn wl-submit">Notify me at launch</button>
     </form>
-    <p class="wl-privacy" hidden id="wl-privacy-note">We only use your email to tell you when YKItie launches on iPhone. It's stored with our form provider (Formspree) and never sold or shared. Want it deleted? Just reply to any email from us. <a href="privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p>
+    <p class="wl-privacy" hidden id="wl-privacy-note">We only use your email to tell you when YKItie launches on iPhone. It's stored in the EU with our hosting provider (Cloudflare) and never sold or shared. Want it deleted? Just reply to any email from us. <a href="privacy.html" target="_blank" rel="noopener">Full privacy policy</a></p>
   </div>
   <div class="wl-body wl-done" data-step="done" hidden>
     <div class="wl-check">✓</div>
@@ -883,7 +883,7 @@
   </div>
 </dialog>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/app.js?v=202612252230"></script>
+<script src="assets/app.js?v=202612261200"></script>
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
   <p>We'd like to use Google cookies and PostHog statistics to measure our ads and understand how visitors use this site. No ad personalization, no selling data. <a href="privacy.html#cookies">Learn more</a></p>
   <div class="consent-actions">
