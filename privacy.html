@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=202612240500">
+  <link rel="stylesheet" href="assets/styles.css?v=202612261200">
   <style>
     .legal-hero { background: var(--snow); padding: 96px 0 56px; text-align: center; }
     .legal-hero h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 800; letter-spacing: -.05em; }
@@ -76,7 +76,7 @@
 <section class="legal-hero">
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p>Last updated: 25 December 2026</p>
+    <p>Last updated: 26 December 2026</p>
   </div>
 </section>
 
@@ -88,8 +88,8 @@
       <ul>
         <li>This website sets <strong>no cookies unless you accept them</strong>. If you accept, Google cookies and PostHog statistics help us understand how the site is used and which of our ads work. We never use your data for ad personalization or remarketing.</li>
         <li>We count visits with GoatCounter, which doesn't identify you or store your IP address.</li>
-        <li>If you join the launch waitlist, we keep your email, language and phone type <strong>only to tell you when YKItie launches</strong>.</li>
-        <li>In the <strong>YKItie app</strong>, your progress is stored on your phone. If you have a subscription or lifetime purchase, a backup copy is also kept on our server so you can continue on a new phone; you can turn it off. Anonymous usage statistics are sent only if you agree. There's no account and no ads.</li>
+        <li>If you join the iPhone waitlist, we keep your email and language <strong>only to tell you when YKItie is out on iPhone</strong>.</li>
+        <li>In the <strong>YKItie app</strong>, your progress is stored on your phone. If you have a subscription or lifetime purchase, a backup copy is also kept on our server so you can continue on a new phone; you can turn it off. Detailed usage statistics are sent only if you agree; without that, we only count app opens and finished setups, with no ID. There's no account and no ads.</li>
         <li>Texts you send for <strong>writing feedback</strong> go to an AI service to be checked and aren't stored by us. Speech recognition is done by your phone's own speech service.</li>
         <li>In the <strong>free mock test</strong> on this website, your answers stay in your browser. A text is sent for checking only if you ask for AI feedback, and voice recordings are never sent.</li>
         <li>We never sell or share your data for marketing. You can ask us to delete it at any time.</li>
@@ -102,17 +102,18 @@
 
     <h2>2. What we collect and why</h2>
 
-    <h3>a) Launch waitlist</h3>
+    <h3>a) iPhone waitlist</h3>
     <p>When you fill in the "Notify me at launch" form, we collect:</p>
     <ul>
       <li>your <strong>email address</strong></li>
       <li>the <strong>language</strong> you want to learn (Finnish or Swedish)</li>
-      <li>your <strong>phone type</strong> (iPhone or Android)</li>
       <li>which button on the page you used to open the form</li>
-      <li>the fact that you ticked the consent box, and when you submitted the form</li>
+      <li>the fact that you ticked the consent box, which text you agreed to, and when you submitted the form</li>
     </ul>
-    <p><strong>Purpose:</strong> to email you when YKItie is available in the App Store and Google Play, and to understand how many people want each language and platform.</p>
-    <p><strong>Legal basis:</strong> your consent (GDPR Article 6(1)(a)). You can withdraw it at any time by using the unsubscribe link in our emails or by contacting us. Withdrawing consent doesn't affect anything we did before you withdrew it.</p>
+    <p><strong>Purpose:</strong> to email you when YKItie is available in the App Store, and to understand how many people want each language.</p>
+    <p><strong>Where it's stored:</strong> on our server at <strong>Cloudflare</strong>, in a database in the EU. Sign-ups made up to 26 December 2026, some of which also include the phone type (iPhone or Android), are stored with <strong>Formspree</strong>.</p>
+    <p><strong>Security check.</strong> The form uses <strong>Cloudflare Turnstile</strong> to tell people from bots. It loads only when the form opens, and it processes technical data such as your IP address and browser details. To stop misuse, our server also counts sign-ups per IP address per day, and stores the address in this counter only as a one-way hash. The legal basis for both is our legitimate interest in preventing abuse (GDPR Article 6(1)(f)).</p>
+    <p><strong>Legal basis for the waitlist emails:</strong> your consent (GDPR Article 6(1)(a)). You can withdraw it at any time by using the unsubscribe link in our emails or by contacting us. Withdrawing consent doesn't affect anything we did before you withdrew it.</p>
 
     <h3>b) Visitor statistics</h3>
     <p>We use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a> to count page views and clicks on buttons, such as the Download and language buttons. GoatCounter <strong>doesn't use cookies</strong>, doesn't store IP addresses, and doesn't build profiles of individual visitors. It records the page, the referring website, a rough location (country), and your browser, operating system and screen size, and shows these to us only as totals.</p>
@@ -145,9 +146,9 @@
       <table>
         <thead><tr><th>Provider</th><th>What for</th><th>Data</th></tr></thead>
         <tbody>
-          <tr><td>Formspree, Inc. (USA)</td><td>Receives and stores waitlist sign-ups</td><td>Waitlist form contents</td></tr>
+          <tr><td>Formspree, Inc. (USA)</td><td>Stores waitlist sign-ups made up to 26 December 2026</td><td>Waitlist form contents</td></tr>
           <tr><td>GoatCounter</td><td>Visitor statistics</td><td>Anonymous visit counts</td></tr>
-          <tr><td>Cloudflare, Inc. (USA)</td><td>Runs our server and database for the mock test, and its security check</td><td>Email, marketing consent and test language; writing texts in transit; daily counters (hashed); technical data for the security check</td></tr>
+          <tr><td>Cloudflare, Inc. (USA)</td><td>Runs our server and database for the iPhone waitlist and the mock test, and their security checks</td><td>Waitlist: email, language, consent and the button used. Mock test: email, marketing consent and test language; writing texts in transit; daily counters (hashed); technical data for the security check</td></tr>
           <tr><td>OpenRouter, Inc. (USA) and the AI hosting provider it routes to (mainly USA, never China)</td><td>Checks your writing in the mock test, only when you ask</td><td>Writing texts and task</td></tr>
           <tr><td>GitHub, Inc. (USA)</td><td>Website hosting</td><td>Technical request data</td></tr>
           <tr><td>PostHog Inc. (USA), EU cloud in Frankfurt</td><td>Website statistics, only if you accept cookies</td><td>Pages and clicks, the site or campaign you came from, random ID, browser and device details</td></tr>
@@ -222,8 +223,12 @@
       <li>when the app is opened, closed or updated, and crash reports if the app fails (the error and where in the code it happened);</li>
       <li>a random ID created by the app, and device details: phone model, operating system and version, app version, language and screen size.</li>
     </ul>
-    <p>It never includes your texts, what you said, your voice, name or email. PostHog is set not to keep your IP address. We use this only to see how the app is used and fix problems, and keep it for up to 12 months. If you turn it off, the app stops sending data and forgets the random ID.</p>
+    <p>It never includes your texts, what you said, your voice, name or email. PostHog is set not to keep your IP address. We use this only to see how the app is used and fix problems, and keep it for up to 12 months. If you turn it off, the app stops sending this data and forgets the random ID.</p>
     <p><strong>Legal basis:</strong> your consent (GDPR Article 6(1)(a)), which you can withdraw at any time in Settings.</p>
+
+    <h4>Basic count (always on)</h4>
+    <p>Whatever you choose above, the app sends a simple count to PostHog's EU servers when it's opened after the setup, and once when you finish the setup. Each count holds only: what is counted (app opened or setup finished), the time, whether it's Android or iPhone, and the app version. There's no ID that stays the same, so we can't tell which counts came from the same phone or person. It holds no phone model, language, country or anything you do in the app, and nothing is saved on your phone for it. As with any internet connection, your IP address is used to deliver the count, but it isn't kept.</p>
+    <p><strong>Legal basis:</strong> our legitimate interest in knowing how much the app is used (GDPR Article 6(1)(f)). You can object by contacting us.</p>
 
     <h3>f) What the app doesn't do</h3>
     <p>No account or sign-in, no advertising, no advertising IDs or tracking across apps, and no location access. If you email us for support, we use your email only to reply.</p>
@@ -234,7 +239,7 @@
     <thead><tr><th>Provider</th><th>What for</th><th>Data</th></tr></thead>
     <tbody>
     <tr><td>Cloudflare, Inc. (USA)</td><td>Runs our server for writing feedback and the progress backup</td><td>Writing texts in transit; progress backups (paying learners, linked to an anonymous customer ID); daily counters (random install ID, customer ID, hashed IP)</td></tr>
-    <tr><td>PostHog Inc. (USA), EU cloud in Frankfurt</td><td>Usage statistics and crash reports, only if you agree</td><td>App events, random ID, device details</td></tr>
+    <tr><td>PostHog Inc. (USA), EU cloud in Frankfurt</td><td>Usage statistics and crash reports, only if you agree; the basic count of app opens and finished setups, always</td><td>If you agree: app events, random ID, device details. Basic count: Android or iPhone, app version and time, no lasting ID</td></tr>
     <tr><td>OpenRouter, Inc. (USA) and the AI hosting provider it routes to (mainly USA, never China)</td><td>Checks your writing</td><td>Writing texts, task and level</td></tr>
     <tr><td>RevenueCat, Inc. (USA)</td><td>Subscription status</td><td>Anonymous app user ID, purchases, basic device details</td></tr>
     <tr><td>Google LLC / Apple Inc.</td><td>App stores and payments; speech recognition when your phone has no offline Finnish</td><td>Purchase data; speech audio</td></tr>

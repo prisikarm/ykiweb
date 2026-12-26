@@ -39,14 +39,17 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3200);
   }
 
-  // ---------- Launch waitlist (Formspree) ----------
-  // 1. Create a free form at https://formspree.io and copy its ID (the part after /f/, e.g. "xyzabcde").
-  // 2. Put it here. While empty, store buttons just show a "coming soon" toast.
-  var FORMSPREE_ID = "mkjrgbpj";
+  // ---------- iPhone waitlist: saved by our relay on Cloudflare (relay/README.md in the app's repository) ----------
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var RELAY = LOCAL ? "http://127.0.0.1:8787" : "https://ykitie-relay.ykitie.workers.dev";
+  // Cloudflare Turnstile (captcha) site key, the same as in mock.js. On localhost: Cloudflare's public test key.
+  var CAPTCHA_KEY = LOCAL ? "1x00000000000000000000AA" : "0x4AAAAAAG-mwve3jLTsytC1";
+  // The version of the consent text in index.html that people agree to. Raise it when that text changes.
+  var WAITLIST_CONSENT = "v1";
 
   var dlg = document.getElementById("waitlist");
   var form = document.getElementById("wl-form");
-  var canWaitlist = !!(FORMSPREE_ID && dlg && typeof dlg.showModal === "function");
+  var canWaitlist = !!(dlg && typeof dlg.showModal === "function");
 
   function currentLang() {
     var b = document.querySelector('.lang-toggle button[aria-pressed="true"]');
@@ -59,18 +62,70 @@
   function showStep(step) {
     dlg.querySelectorAll("[data-step]").forEach(function (el) { el.hidden = el.dataset.step !== step; });
   }
+
+  // The captcha loads only when the form opens.
+  var captchaScript = null, captchaWidget = null, captchaToken = "";
+  function loadCaptcha() {
+    if (!captchaScript) {
+      captchaScript = new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        s.onload = function () { if (window.turnstile) resolve(window.turnstile); else reject(new Error("captcha")); };
+        s.onerror = function () { captchaScript = null; s.remove(); reject(new Error("captcha")); };
+        document.head.appendChild(s);
+      });
+    }
+    return captchaScript;
+  }
+  var WL_ERRORS = {
+    email: "Please enter a valid email address.",
+    consent: "Please tick the box so we're allowed to email you.",
+    wait: "Please wait for the security check, or complete it if it asks you to.",
+    captcha: "The security check didn't work. Please try it again.",
+    script: "The security check didn't load. Turn off your ad blocker for this page or check your connection, then reload the page.",
+    limit: "Too many sign-ups from your network today. Please try again tomorrow.",
+    other: "Something went wrong. Please try again in a moment."
+  };
+  function wlError(kind) {
+    var err = form.querySelector(".wl-error");
+    err.textContent = kind ? WL_ERRORS[kind] : "";
+    err.hidden = !kind;
+    if (kind === "email") form.elements.email.setAttribute("aria-invalid", "true");
+    else form.elements.email.removeAttribute("aria-invalid");
+  }
+  function showCaptcha() {
+    loadCaptcha().then(function (t) {
+      if (!dlg.open || captchaWidget !== null) return;
+      captchaWidget = t.render(document.getElementById("wl-captcha"), {
+        sitekey: CAPTCHA_KEY, action: "ios-waitlist", theme: "light", size: "flexible",
+        callback: function (x) {
+          captchaToken = x;
+          if (form.querySelector(".wl-error").textContent === WL_ERRORS.wait) wlError(null);
+        },
+        "expired-callback": function () { captchaToken = ""; },
+        "error-callback": function () { captchaToken = ""; wlError("captcha"); return true; }
+      });
+    }).catch(function () { if (dlg.open) wlError("script"); });
+  }
+  function removeCaptcha() {
+    if (captchaWidget !== null) window.turnstile.remove(captchaWidget);
+    captchaWidget = null;
+    captchaToken = "";
+  }
+
   function openWaitlist(source) {
     showStep("form");
     form.reset();
     setRadio("language", currentLang());
     form.elements.source.value = source;
-    form.querySelector(".wl-error").hidden = true;
-    form.elements.email.removeAttribute("aria-invalid");
+    wlError(null);
     dlg.showModal();
+    showCaptcha();
     track("waitlist-open-" + source, "Waitlist opened (" + source + ")");
   }
 
   if (dlg) {
+    dlg.addEventListener("close", removeCaptcha);
     dlg.addEventListener("click", function (e) {
       if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
       var pv = e.target.closest("[data-privacy]");
@@ -81,36 +136,47 @@
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var err = form.querySelector(".wl-error"), btn = form.querySelector(".wl-submit");
-      var email = form.elements.email;
-      function fail(msg) { err.textContent = msg; err.hidden = false; }
-      err.hidden = true;
-      if (!email.value.trim() || !email.checkValidity()) {
-        email.setAttribute("aria-invalid", "true"); email.focus();
-        return fail("Please enter a valid email address.");
-      }
-      email.removeAttribute("aria-invalid");
-      if (!form.elements.consent.checked) return fail("Please tick the box so we're allowed to email you.");
-      if (form.elements._gotcha.value) { showStep("done"); return; } // bot
+      var btn = form.querySelector(".wl-submit"), email = form.elements.email;
+      if (btn.disabled) return;
+      if (!email.value.trim() || !email.checkValidity()) { wlError("email"); email.focus(); return; }
+      if (!form.elements.consent.checked) return wlError("consent");
+      if (!captchaToken) return wlError(captchaScript === null ? "script" : "wait");
+      wlError(null);
 
       btn.disabled = true; btn.textContent = "Sending…";
-      var data = new FormData(form);
-      data.append("_subject", "YKItie waitlist: " + data.get("language") + " / " + data.get("platform"));
-      fetch("https://formspree.io/f/" + FORMSPREE_ID, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      var language = form.elements.language.value;
+      fetch(RELAY + "/web/waitlist", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.value.trim(), lang: language === "Swedish" ? "sv" : "fi", source: form.elements.source.value,
+          consent: WAITLIST_CONSENT, captcha: captchaToken
+        })
+      })
         .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
+          if (r.ok) return null;
+          if (r.status === 429) return "limit";
+          return r.json().then(function (x) { return x.error === "email" || x.error === "captcha" ? x.error : "other"; });
+        })
+        .catch(function () { return "other"; })
+        .then(function (problem) {
+          btn.disabled = false; btn.textContent = "Notify me at launch";
+          if (problem) {
+            // A captcha answer works only once
+            captchaToken = "";
+            if (captchaWidget !== null) window.turnstile.reset(captchaWidget);
+            wlError(problem);
+            return;
+          }
+          showStep("done");
           track("waitlist-signup", "Waitlist signup");
-          // Google Ads conversion: "Sign-up" (fires only after Formspree accepted the signup)
+          track("waitlist-signup-" + language.toLowerCase() + "-ios");
+          // Google Ads conversion: "Sign-up" (only after the relay saved the sign-up; the email itself is not sent)
           try {
             if (typeof window.gtag === "function") {
               window.gtag("event", "conversion", { send_to: "AW-18571950570/K1wkCIC1sLkdEOrz5ZdF", value: 1.0, currency: "EUR" });
             }
           } catch (e) { /* never break the signup for analytics */ }
-          track("waitlist-signup-" + String(data.get("language")).toLowerCase() + "-" + String(data.get("platform")).toLowerCase());
-          showStep("done");
-        })
-        .catch(function () { fail("Something went wrong. Please try again in a moment."); })
-        .then(function () { btn.disabled = false; btn.textContent = "Notify me at launch"; });
+        });
     });
   }
 
@@ -151,7 +217,7 @@
     }
   });
 
-  // Hide the email link entirely until the waitlist is connected
+  // Hide the email link in browsers that can't open the form
   if (!canWaitlist) document.querySelectorAll(".notify-link, .text-link[data-waitlist]").forEach(function (el) { el.hidden = true; });
 
   // ---------- Finnish / Swedish content for the app screens ----------

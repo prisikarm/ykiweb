@@ -113,9 +113,9 @@ Sent straight from the site code with the Google tag `AW-18571950570`, not throu
 
 The Google Play buttons link to the live Android app. The App Store link is still a placeholder, so the App Store buttons, the plan buttons (on iPhone only) and the “Get an email when the iPhone app is out” links open a **waitlist form** for the iPhone launch. It asks for an email and Finnish or Swedish, plus a required consent checkbox. It also records which button opened it.
 
-Signups go to [Formspree](https://formspree.io) (the free plan takes 50 a month). Each one is emailed to you and can be exported as CSV.
+The form has a Cloudflare Turnstile captcha (the same widget as the mock test) and sends to the relay, `/web/waitlist`, which saves the sign-up in Cloudflare D1, table `ios_waitlist`. See `relay/README.md` in `ykiapp` for how to list and delete people. Nobody is notified of a new sign-up. Sign-ups up to 26 December 2026 are in [Formspree](https://formspree.io).
 
-**Setup:** create a form on Formspree, copy its ID (the part after `/f/`), set `FORMSPREE_ID` near the top of `assets/app.js`, and push. While it's empty, buttons show a “coming soon” toast and the email link is hidden.
+If you change the consent text in `index.html`, raise `WAITLIST_CONSENT` in `assets/app.js`: the version is saved with each sign-up. To test locally, run `node relay/dev-server.mjs` in `ykiapp` and serve this site on port 8000.
 
 **At the iPhone launch:** set the App Store URL in the `href` of each `data-store="ios"` link, remove the `waitForIos` check in `assets/app.js`, and update the waitlist text in `index.html`. Buttons with a real link go straight to the store.
 

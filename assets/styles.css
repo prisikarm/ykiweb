@@ -509,7 +509,7 @@ footer > .container > span { display: block; padding-top: 18px; font-size: 12px;
 .wl-seg input:checked + span { border-color: var(--blue); background: #eef3ff; }
 .wl-seg input:focus-visible + span { box-shadow: 0 0 0 4px rgba(31, 95, 224, .2); }
 .wl-seg .flag { display: inline-block; }
-.wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.wl-captcha { min-height: 65px; }
 .wl-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); cursor: pointer; }
 .wl-consent input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--blue); flex: none; }
 .wl-consent a { color: var(--blue); text-decoration: underline; }
