@@ -89,7 +89,7 @@
         <li>This website sets <strong>no cookies unless you accept them</strong>. If you accept, Google cookies and PostHog statistics help us understand how the site is used and which of our ads work. We never use your data for ad personalization or remarketing.</li>
         <li>We count visits with GoatCounter, which doesn't identify you or store your IP address.</li>
         <li>If you join the iPhone waitlist, we keep your email and language <strong>only to tell you when YKItie is out on iPhone</strong>.</li>
-        <li>In the <strong>YKItie app</strong>, your progress is stored on your phone. If you have a subscription or lifetime purchase, a backup copy is also kept on our server so you can continue on a new phone; you can turn it off. Detailed usage statistics are sent only if you agree; without that, we only count app opens and finished setups, with no ID. There's no account and no ads.</li>
+        <li>In the <strong>YKItie app</strong>, your progress is stored on your phone. If you have a subscription or lifetime purchase, a backup copy is also kept on our server so you can continue on a new phone; you can turn it off. Detailed usage statistics are sent only if you agree; without that, we only count app opens and finished setups and get error reports, with no lasting ID. There's no account and no ads.</li>
         <li>Texts you send for <strong>writing feedback</strong> go to an AI service to be checked and aren't stored by us. Speech recognition is done by your phone's own speech service.</li>
         <li>In the <strong>free mock test</strong> on this website, your answers stay in your browser. A text is sent for checking only if you ask for AI feedback, and voice recordings are never sent.</li>
         <li>We never sell or share your data for marketing. You can ask us to delete it at any time.</li>
@@ -216,11 +216,11 @@
     <p>Payments go through <strong>Google Play</strong> or the <strong>App Store</strong>; we never see your card details. We use <strong>RevenueCat</strong> to check which plan you have (Monthly, Lifetime or the free trial), in the app and, for the progress backup, from our server. RevenueCat receives an anonymous app user ID, your purchase and renewal history, and basic device details such as platform, app version and country. We don't send it your name or email.</p>
     <p><strong>Legal basis:</strong> performing our contract with you (GDPR Article 6(1)(b)).</p>
 
-    <h3>e) Usage statistics and crash reports (only if you agree)</h3>
-    <p>On the first screen of the app you can tick <em>Share anonymous usage data</em>; you can change your choice any time in <em>Settings → Share usage data</em>. It's off unless you turn it on. If you agree, the app sends to <strong>PostHog</strong>, on its EU servers (Frankfurt, Germany):</p>
+    <h3>e) Usage statistics (only if you agree)</h3>
+    <p>When you set up the app, you choose whether to <em>Share anonymous usage data</em>. The box is ticked when you first see it; untick it if you don't want to share. No usage data is sent before you tap <em>Get started</em>, and you can change your choice any time in <em>Settings → Share usage data</em>. If you agree, the app sends to <strong>PostHog</strong>, on its EU servers (Frankfurt, Germany):</p>
     <ul>
       <li>which screens you open, and events such as finishing onboarding (with the daily plan you chose), finishing a lesson step or lesson (lesson, step, score, time spent), finishing a mock test part (score), a card review session, and starting, completing, cancelling or restoring a purchase (plan and price);</li>
-      <li>when the app is opened, closed or updated, and crash reports if the app fails (the error and where in the code it happened);</li>
+      <li>when the app is opened, closed or updated;</li>
       <li>a random ID created by the app, and device details: phone model, operating system and version, app version, language and screen size.</li>
     </ul>
     <p>It never includes your texts, what you said, your voice, name or email. PostHog is set not to keep your IP address. We use this only to see how the app is used and fix problems, and keep it for up to 12 months. If you turn it off, the app stops sending this data and forgets the random ID.</p>
@@ -229,6 +229,17 @@
     <h4>Basic count (always on)</h4>
     <p>Whatever you choose above, the app sends a simple count to PostHog's EU servers when it's opened after the setup, and once when you finish the setup. Each count holds only: what is counted (app opened or setup finished), the time, whether it's Android or iPhone, and the app version. There's no ID that stays the same, so we can't tell which counts came from the same phone or person. It holds no phone model, language, country or anything you do in the app, and nothing is saved on your phone for it. As with any internet connection, your IP address is used to deliver the count, but it isn't kept.</p>
     <p><strong>Legal basis:</strong> our legitimate interest in knowing how much the app is used (GDPR Article 6(1)(f)). You can object by contacting us.</p>
+
+    <h4>Error reports (always on)</h4>
+    <p>When something fails, for example a crash, a purchase that doesn't go through or a recording that doesn't play, the app sends an error report to PostHog's EU servers. We need these reports to find and fix faults, including ones that affect what you have paid for.</p>
+    <ul>
+      <li><strong>What a report holds:</strong> the error and where in the code it happened, what the app was doing (for example which course recording was playing, or the error code from Google Play or the App Store), the time, whether it's Android or iPhone and the system version, and the app version.</li>
+      <li><strong>If you don't share usage data,</strong> a report has a random ID that is replaced each time the app starts, so we can't link reports from different starts to each other or to you. It holds no phone model, phone language, screen size or country. A report that can't be sent straight away is kept on your phone until it can.</li>
+      <li><strong>If you share usage data,</strong> reports are sent with that data and have the same random ID and device details.</li>
+    </ul>
+    <p>Reports never include your texts, what you said, your voice, name or email. Your IP address is used to deliver them, but it isn't kept. We keep them for up to 12 months.</p>
+    <p>If you chose not to share usage data in app version 2.1.0 or earlier, the app sends no error reports unless you change that setting again in a newer version.</p>
+    <p><strong>Legal basis:</strong> our legitimate interest in keeping the app and its purchases working (GDPR Article 6(1)(f)). You can object by contacting us.</p>
 
     <h3>f) What the app doesn't do</h3>
     <p>No account or sign-in, no advertising, no advertising IDs or tracking across apps, and no location access. If you email us for support, we use your email only to reply.</p>
@@ -239,7 +250,7 @@
     <thead><tr><th>Provider</th><th>What for</th><th>Data</th></tr></thead>
     <tbody>
     <tr><td>Cloudflare, Inc. (USA)</td><td>Runs our server for writing feedback and the progress backup</td><td>Writing texts in transit; progress backups (paying learners, linked to an anonymous customer ID); daily counters (random install ID, customer ID, hashed IP)</td></tr>
-    <tr><td>PostHog Inc. (USA), EU cloud in Frankfurt</td><td>Usage statistics and crash reports, only if you agree; the basic count of app opens and finished setups, always</td><td>If you agree: app events, random ID, device details. Basic count: Android or iPhone, app version and time, no lasting ID</td></tr>
+    <tr><td>PostHog Inc. (USA), EU cloud in Frankfurt</td><td>Usage statistics, only if you agree; the basic count of app opens and finished setups, and error reports, always</td><td>If you agree: app events, random ID, device details. Basic count: Android or iPhone, app version and time, no lasting ID. Error reports: the error, what the app was doing, Android or iPhone, system and app version and time, no lasting ID unless you share usage data</td></tr>
     <tr><td>OpenRouter, Inc. (USA) and the AI hosting provider it routes to (mainly USA, never China)</td><td>Checks your writing</td><td>Writing texts, task and level</td></tr>
     <tr><td>RevenueCat, Inc. (USA)</td><td>Subscription status</td><td>Anonymous app user ID, purchases, basic device details</td></tr>
     <tr><td>Google LLC / Apple Inc.</td><td>App stores and payments; speech recognition when your phone has no offline Finnish</td><td>Purchase data; speech audio</td></tr>
