@@ -90,7 +90,7 @@
         <li>We count visits with GoatCounter, which doesn't identify you or store your IP address.</li>
         <li>If you join the iPhone waitlist, we keep your email and language <strong>only to tell you when YKItie is out on iPhone</strong>.</li>
         <li>In the <strong>YKItie app</strong>, your progress is stored on your phone. If you have a subscription or lifetime purchase, a backup copy is also kept on our server so you can continue on a new phone; you can turn it off. Detailed usage statistics are sent only if you agree; without that, we only count app opens and finished setups and get error reports, with no lasting ID. There's no account and no ads.</li>
-        <li>Texts you send for <strong>writing feedback</strong> go to an AI service to be checked and aren't stored by us. Speech recognition is done by your phone's own speech service.</li>
+        <li>Texts you send for <strong>writing feedback</strong> go to an AI service to be checked. We don't store them for that; only what you write in a mock test is kept with your results. Speech recognition is done by your phone's own speech service.</li>
         <li>In the <strong>free mock test</strong> on this website, your answers stay in your browser. A text is sent for checking only if you ask for AI feedback, and voice recordings are never sent.</li>
         <li>We never sell or share your data for marketing. You can ask us to delete it at any time.</li>
       </ul>
@@ -162,7 +162,7 @@
     <ul>
       <li><strong>Waitlist data:</strong> until we've sent the launch announcement, and no longer than 12 months after launch, or until you unsubscribe or ask us to delete it, whichever comes first.</li>
       <li><strong>Visitor statistics (GoatCounter):</strong> kept as anonymous totals, which can't be linked back to you.</li>
-      <li><strong>Google Analytics:</strong> cookies expire after up to 2 years. Data in Google Analytics is kept for <span class="ph">[14]</span> months.</li>
+      <li><strong>Google Analytics:</strong> cookies expire after up to 2 years. Data about individual visits is kept in Google Analytics for up to 14 months.</li>
       <li><strong>PostHog (website):</strong> up to 12 months. The random ID stays in your browser until you decline in Cookie settings or clear your browser data.</li>
     </ul>
 
@@ -199,10 +199,11 @@
     <p><strong>Legal basis</strong> for the backup: performing our contract with you, as it is part of the paid service (GDPR Article 6(1)(b)).</p>
 
     <h3>b) Speech practice</h3>
-    <p>Speaking exercises need the microphone. The app <strong>doesn't record or store your voice</strong> and never sends audio to us. To turn speech into text, it uses your phone's own speech recognition: first the offline Finnish recognizer if your phone has one; otherwise <strong>Google's speech service</strong> on Android or <strong>Apple's speech recognition</strong> on iPhone, which process the audio on their servers under their own privacy policies. The recognized text stays in the app to score your answer and isn't saved.</p>
+    <p>Speaking exercises need the microphone. The app <strong>doesn't record or store your voice</strong> and never sends audio to us. To turn speech into text, it uses your phone's own speech recognition: first the offline Finnish recognizer if your phone has one; otherwise <strong>Google's speech service</strong> on Android or <strong>Apple's speech recognition</strong> on iPhone, which process the audio on their servers under their own privacy policies. In lessons, the recognized text is used only to score your answer and isn't saved. In the speaking part of a mock test, the recognized text is saved with your test results, on your phone and in your progress backup if you have one (section 7a).</p>
 
     <h3>c) AI writing feedback</h3>
-    <p>When you tap <em>Get feedback</em> on a writing task, the app sends <strong>the text you wrote</strong>, the task and your course level to our server on <strong>Cloudflare</strong>. It forwards them to <strong>OpenRouter</strong>, which passes them to an AI hosting provider that runs the model (currently the open model DeepSeek V4.1 Flash) to check. The feedback comes back to your phone. <strong>We don't store your texts</strong>; the in-app note asks you not to include personal details such as your full name or address.</p>
+    <p>When you tap <em>Get feedback</em> on a writing task, the app sends <strong>the text you wrote</strong>, the task and your course level to our server on <strong>Cloudflare</strong>. It forwards them to <strong>OpenRouter</strong>, which passes them to an AI hosting provider that runs the model (currently the open model DeepSeek V4.1 Flash) to check. The feedback comes back to your phone. <strong>Our feedback server doesn't store your texts.</strong> What you write in a mock test is saved with your results, on your phone and in your progress backup if you have one (section 7a). The app asks you not to include personal details such as your full name or address.</p>
+    <p><strong>Your permission.</strong> On iPhone, the app asks for your permission before it sends your first text, and says who receives it. If you choose <em>Not now</em>, nothing is sent and you can compare your text with a model answer instead. You can withdraw the permission any time in <em>Settings → AI writing feedback</em>. The Android app will ask in the same way from its next update; until then, a text is sent only when you tap <em>Get feedback</em>, under a note that says so.</p>
     <ul>
       <li><strong>No logging at OpenRouter:</strong> prompt logging is turned off for our account, so OpenRouter doesn't keep your text.</li>
       <li><strong>No storing or training:</strong> we only allow providers that don't store your text or use it to train AI models.</li>
