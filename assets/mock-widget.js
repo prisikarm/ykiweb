@@ -2,6 +2,7 @@
    browser. It waits until the cookie banner is answered (see .mock-widget in styles.css). */
 (function () {
   "use strict";
+  var tr = window.ykitieI18n.tr;
   var KEY = "ykitie-mock-widget";
   try { if (localStorage.getItem(KEY) === "closed") return; } catch (e) { /* storage unavailable */ }
 
@@ -12,11 +13,11 @@
 
   var box = document.createElement("aside");
   box.className = "mock-widget";
-  box.setAttribute("aria-label", "Free YKI mock test");
+  box.setAttribute("aria-label", tr("Free YKI mock test"));
   box.innerHTML =
     '<a href="mock-test.html"><span class="mw-icon" aria-hidden="true">📝</span>' +
-    "<span><b>Free YKI mock test</b><small>Finnish or Swedish</small></span></a>" +
-    '<button type="button" aria-label="Close">✕</button>';
+    "<span><b>" + tr("Free YKI mock test") + "</b><small>" + tr("Finnish or Swedish") + "</small></span></a>" +
+    '<button type="button" aria-label="' + tr("Close") + '">✕</button>';
   box.querySelector("a").addEventListener("click", function () { track("widget-mock-test"); });
   box.querySelector("button").addEventListener("click", function () {
     track("widget-mock-test-close");

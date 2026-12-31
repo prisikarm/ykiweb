@@ -1,6 +1,7 @@
 /* YKItie landing page — small, dependency-free enhancements */
 (function () {
   "use strict";
+  var i18n = window.ykitieI18n, tr = i18n.tr, trn = i18n.trn; // the language of the page (assets/i18n.js)
 
   // ---------- Analytics (GoatCounter: free, cookie-free, GDPR-friendly) ----------
   // 1. Sign up at https://www.goatcounter.com and pick a code (this site uses "polku").
@@ -78,13 +79,13 @@
     return captchaScript;
   }
   var WL_ERRORS = {
-    email: "Please enter a valid email address.",
-    consent: "Please tick the box so we're allowed to email you.",
-    wait: "Please wait for the security check, or complete it if it asks you to.",
-    captcha: "The security check didn't work. Please try it again.",
-    script: "The security check didn't load. Turn off your ad blocker for this page or check your connection, then reload the page.",
-    limit: "Too many sign-ups from your network today. Please try again tomorrow.",
-    other: "Something went wrong. Please try again in a moment."
+    email: tr("Please enter a valid email address."),
+    consent: tr("Please tick the box so we're allowed to email you."),
+    wait: tr("Please wait for the security check, or complete it if it asks you to."),
+    captcha: tr("The security check didn't work. Please try it again."),
+    script: tr("The security check didn't load. Turn off your ad blocker for this page or check your connection, then reload the page."),
+    limit: tr("Too many sign-ups from your network today. Please try again tomorrow."),
+    other: tr("Something went wrong. Please try again in a moment.")
   };
   function wlError(kind) {
     var err = form.querySelector(".wl-error");
@@ -143,7 +144,7 @@
       if (!captchaToken) return wlError(captchaScript === null ? "script" : "wait");
       wlError(null);
 
-      btn.disabled = true; btn.textContent = "Sending…";
+      btn.disabled = true; btn.textContent = tr("Sending…");
       var language = form.elements.language.value;
       fetch(RELAY + "/web/waitlist", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -159,7 +160,7 @@
         })
         .catch(function () { return "other"; })
         .then(function (problem) {
-          btn.disabled = false; btn.textContent = "Notify me at launch";
+          btn.disabled = false; btn.textContent = tr("Notify me at launch");
           if (problem) {
             // A captcha answer works only once
             captchaToken = "";
@@ -196,7 +197,7 @@
       if (store.getAttribute("href") === "#") {
         e.preventDefault();
         if (canWaitlist) openWaitlist("download-" + os + "-" + where);
-        else toast((os === "ios" ? "App Store" : "Google Play") + " launch coming soon. Thanks for your interest!");
+        else toast((os === "ios" ? "App Store" : "Google Play") + " " + tr("launch coming soon. Thanks for your interest!"));
       }
       return;
     }
@@ -204,7 +205,7 @@
     if (w) {
       e.preventDefault();
       if (canWaitlist) openWaitlist(w.dataset.waitlist);
-      else toast("Launch updates by email are coming soon.");
+      else toast(tr("Launch updates by email are coming soon."));
       return;
     }
     var t = e.target.closest("[data-track]");
@@ -230,7 +231,7 @@
       fcEx: "<b>Kirjasto</b> on auki tänään.",
       miniWord: "kirjasto",
       grTitle: "Partitiivi: kahvia, vettä, leipää",
-      grText: "After numbers and words of amount, Finnish uses the partitive case: <b>kaksi kahvia</b>, <b>vähän vettä</b>.",
+      grText: tr("After numbers and words of amount, Finnish uses the partitive case: <b>kaksi kahvia</b>, <b>vähän vettä</b>."),
       grEx1: "Saisinko kaksi kahvia?",
       grEx2: "Haluan vähän vettä.",
       grEx3: "Ostan leipää ja maitoa.",
@@ -241,7 +242,7 @@
       rdPopW: "rautatieasema",
       rdQ: "Miten Mari kulkee töihin?",
       rdA: "Bussilla", rdB: "Junalla", rdC: "Pyörällä",
-      tapA: "Toimisto on lähellä", tapW: "rautatieasemaa", tapM: "rautatieasema = railway station",
+      tapA: "Toimisto on lähellä", tapW: "rautatieasemaa", tapM: "rautatieasema = " + tr("railway station"),
       lsTitle: "Soitto lääkäriasemalle",
       lsQ: "Milloin Ainon aika on?",
       lsA: "Maanantaina", lsB: "Torstaina", lsC: "Perjantaina",
@@ -262,7 +263,7 @@
       fcEx: "<b>Biblioteket</b> är öppet i dag.",
       miniWord: "bibliotek",
       grTitle: "Mängd: två kaffe, lite vatten",
-      grText: "After numbers and words of amount, Swedish uses the noun without an article: <b>två kaffe</b>, <b>lite vatten</b>.",
+      grText: tr("After numbers and words of amount, Swedish uses the noun without an article: <b>två kaffe</b>, <b>lite vatten</b>."),
       grEx1: "Kan jag få två kaffe?",
       grEx2: "Jag vill ha lite vatten.",
       grEx3: "Jag köper bröd och mjölk.",
@@ -273,7 +274,7 @@
       rdPopW: "järnvägsstation",
       rdQ: "Hur tar sig Mari till jobbet?",
       rdA: "Med buss", rdB: "Med tåg", rdC: "Med cykel",
-      tapA: "Kontoret ligger nära", tapW: "järnvägsstationen", tapM: "järnvägsstation = railway station",
+      tapA: "Kontoret ligger nära", tapW: "järnvägsstationen", tapM: "järnvägsstation = " + tr("railway station"),
       lsTitle: "Samtal till hälsocentralen",
       lsQ: "När är Ainos tid?",
       lsA: "På måndag", lsB: "På torsdag", lsC: "På fredag",
@@ -372,7 +373,7 @@
     tabs.forEach(function (b, i) {
       b.addEventListener("click", function () { userPicked = true; stopAuto(); showLessonStep(b.dataset.step); });
       b.addEventListener("keydown", function (e) {
-        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        var d = (e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0) * (i18n.rtl ? -1 : 1);
         if (!d) return;
         e.preventDefault(); userPicked = true; stopAuto();
         showLessonStep(tabs[(i + d + tabs.length) % tabs.length].dataset.step, true);
@@ -400,9 +401,9 @@
   // 30 min = 1 new lesson a day, 45 = 1.5, 60+ = 2 (the cap); 182 lessons in the course.
   var range = document.getElementById("pace-range");
   function fmtMin(m) {
-    if (m < 60) return m + " min";
+    if (m < 60) return tr("{m} min", { m: m });
     var h = Math.floor(m / 60), r = m % 60;
-    return r ? h + " h " + r + " min" : h + (h === 1 ? " hour" : " hours");
+    return r ? tr("{h} h {m} min", { h: h, m: r }) : trn(h, "{n} hour", "{n} hours");
   }
   function setAll(sel, text) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = text; }); }
   function updatePace() {
@@ -415,16 +416,16 @@
     setAll("[data-pace-weeks]", weeksTxt);
     document.querySelectorAll("[data-pace-date]").forEach(function (el) {
       el.textContent = el.closest(".phone")
-        ? done.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
-        : done.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+        ? i18n.date(done, { day: "numeric", month: "short", year: "numeric" })
+        : i18n.date(done, { month: "short", year: "numeric" });
     });
     var lessons = String(perDay).replace(".5", "½");
     setAll("[data-pace-lessons]", lessons);
     var extra = Math.max(0, m - 60);
     var note = document.querySelector(".pace-res [data-pace-lessons] + small");
-    if (note) note.textContent = (perDay === 1 ? "new lesson a day" : "new lessons a day") + (extra ? " + " + extra + " min practice" : "");
+    if (note) note.textContent = (perDay === 1 ? tr("new lesson a day") : tr("new lessons a day")) + (extra ? " " + tr("+ {m} min practice", { m: extra }) : "");
     range.style.setProperty("--fill", ((m - 30) / 90 * 100) + "%");
-    range.setAttribute("aria-valuetext", fmtMin(m) + ", about " + weeksTxt + " weeks to finish the course");
+    range.setAttribute("aria-valuetext", tr("{time}, about {weeks} weeks to finish the course", { time: fmtMin(m), weeks: weeksTxt }));
   }
   if (range) {
     range.addEventListener("input", updatePace);
@@ -434,7 +435,7 @@
 
   // "Ready by" = six months from today
   var ready = new Date(); ready.setMonth(ready.getMonth() + 6);
-  var readyStr = ready.toLocaleString("en", { month: "long", year: "numeric" });
+  var readyStr = i18n.date(ready, { month: "long", year: "numeric" });
   T.fi.readyBy = T.sv.readyBy = readyStr;
 
   var y = document.getElementById("year");

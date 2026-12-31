@@ -2,7 +2,7 @@
 
 Domain: **ykitie.com**
 
-Static landing page for **YKItie**, a mobile app (iOS & Android) that is a complete course from **A0 to B1 in six months** for the Finnish **YKI** language test. The page sells the course (182 lessons in order), not loose exercises. In **Finnish or Swedish**.
+Static landing page for **YKItie**, a mobile app (iOS & Android) that is a complete course from **A0 to B1 in six months** for the Finnish **YKI** language test. The page sells the course (182 lessons in order), not loose exercises. In **Finnish or Swedish**. Since version 2.4.0 the app itself is in seven languages: English, Arabic, Hindi, Persian, Russian, Spanish and Ukrainian. This site is in the same seven languages (see [Languages](#languages)).
 
 Learners study **30 minutes to 2 hours a day** (30 min = one lesson). Each lesson has five steps: Words + grammar (8 min) → Read (7) → Listen (7) → Speak (word-by-word feedback, 8) → Write (AI feedback, 5).
 
@@ -26,6 +26,24 @@ The design follows the app's current look (theme colours, step colours, Today pa
 No build step and no dependencies apart from Google Fonts.
 
 When you change `assets/styles.css` or a script in `assets/`, bump the `?v=` number where they're linked in `index.html`, `privacy.html`, `terms.html` and `mock-test.html`, so visitors don't get a stale cached copy.
+
+## Languages
+
+The site is in English at `/` and in Arabic, Hindi, Persian, Russian, Spanish and Ukrainian at `/ar/`, `/hi/`, `/fa/`, `/ru/`, `/es/` and `/uk/`: the landing page and the free mock test. The privacy policy and terms are only in English. Visitors choose the language in the menu at the top; nobody is redirected.
+
+English is the source. **Don't edit the pages in the language folders:** they are built from `index.html`, `mock-test.html`, the texts in `assets/*.js` and the translations in `i18n/<language>.json`. After any change to an English text:
+
+```bash
+python3 tools/build_languages.py --todo   # adds new texts to i18n/*.json as "" and counts them
+# fill in the translations
+python3 tools/build_languages.py          # builds the pages; stops if one is missing
+```
+
+- In scripts, write visible text as `tr("...")`, or `trn(n, "one", "many")` when it depends on a number (`assets/i18n.js`).
+- The mock test's questions and tasks (`mock/<language>/`) come from the app: `python3 tools/build_languages.py --course ../ykiapp`. Run it after rebuilding `mock/`.
+- AI feedback in the mock test explains mistakes in the page's language (`explain_in`, see `relay/README.md` in `ykiapp`).
+- Arabic and Persian read right to left: use `margin-inline-start` and `inset-inline-start` in the CSS, not `left` and `right`.
+- When the marketing or waitlist consent text changes, change its translations too.
 
 ## Free mock test
 
@@ -82,6 +100,7 @@ The site uses [GoatCounter](https://www.goatcounter.com): free, open source, no 
 | `lifetime-click-pricing` | “Get lifetime access” on the Lifetime card |
 | `pace-<minutes>` | Visitor set the daily-time slider, e.g. `pace-60` |
 | `nav-get-app` | “Get the app” in the top menu |
+| `site-lang-<language>` | Chose a language for the site |
 | `lang-fi` / `lang-sv` | Visitor switched the language preview (interest in Finnish vs Swedish) |
 
 | `waitlist-open-<source>` | Waitlist form opened, and from which button |
