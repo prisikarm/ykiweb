@@ -64,7 +64,8 @@
   const save = () => store.set(`ykitie-mock-${lang}`, saved[lang]);
   /** Speaking answers: object URLs of recordings, kept in memory only. */
   const recordings = { fi: [], sv: [] };
-  function forgetRecordings(l) { recordings[l].forEach((u) => u && URL.revokeObjectURL(u)); recordings[l] = []; }
+  const said = { fi: [], sv: [] }; // the same answers as text, once the learner has asked for it
+  function forgetRecordings(l) { recordings[l].forEach((u) => u && URL.revokeObjectURL(u)); recordings[l] = []; said[l] = []; }
 
   /** Puts the English of a test (questions, tasks, checklists) into the language of the page. */
   function translated(node, words) {
@@ -170,7 +171,7 @@
           if (res.ok) {
             pass = { pass: r.pass, expires: r.expires };
             store.set("ykitie-mock-pass", pass);
-            store.del("ykitie-mock-checks"); // perhaps another person; the relay knows
+            store.del("ykitie-mock-checks"); store.del("ykitie-mock-spoken-checks"); // perhaps another person; the relay knows
             track(`mock-signup-${marketing ? "marketing" : "only"}`);
             // Google Ads conversion: "Mock test sign-up" (only after the relay accepted the email; the email itself is not sent)
             try {
@@ -282,7 +283,7 @@
   const mins = (n) => trn(n, "{n} minute", "{n} minutes");
   function partInfo(kind, part) {
     if (kind === "writing") return [mins(part.minutes), trn(part.tasks.length, "{n} text", "{n} texts"), tr("AI correction")].join(" · ");
-    if (kind === "speaking") return [trn(speakingMinutes(part), "About {n} minute", "About {n} minutes"), trn(part.tasks.length, "{n} task", "{n} tasks")].join(" · ");
+    if (kind === "speaking") return [trn(speakingMinutes(part), "About {n} minute", "About {n} minutes"), trn(part.tasks.length, "{n} task", "{n} tasks"), canTranscribe() && tr("AI correction")].filter(Boolean).join(" · ");
     return [mins(part.minutes), trn(questionCount(kind, part), "{n} question", "{n} questions")].join(" · ");
   }
 
@@ -608,6 +609,8 @@
           recordings[l][i] = URL.createObjectURL(new Blob(chunks, { type: r.mimeType }));
           const slot = document.querySelector(`[data-recording="${i}"]`);
           if (slot) slot.replaceChildren(player(l, i)); // the results page can open before the last recording is ready
+          const box = document.querySelector("[data-said-box]");
+          if (box && !box.querySelector("[role=status]")) box.refresh();
         };
         r.start();
         recorder = r;
@@ -668,6 +671,132 @@
     ? h("audio", { controls: true, src: recordings[l][i] })
     : h("p", { class: "ex-muted" }, tr("No recording. Recordings are kept only until you close or reload the page.")));
 
+  /* What the learner said, as text. tinyasr runs in this browser (assets/speech/worker.js), so the recordings stay here.
+     The model, about 40 MB, is the one the Android app uses; it is downloaded only when the learner asks. */
+  const SPEECH_BASE = "https://packs.ykitie.com/asr/";
+  const SPEECH_FILES = {
+    "vad": [
+      [
+        "vad-v1.1.bin",
+        1936861,
+        "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13"
+      ]
+    ],
+    "fi": [
+      [
+        "fi-v1.1.bin",
+        20971520,
+        "5a9b2cc46add7bdcaa5dae10e8496392bc7cf04a577f8bbc061ffd2b7d2d69b0"
+      ],
+      [
+        "fi-v1.2.bin",
+        16803246,
+        "f4dafb6086e9810656b00dcfd259709f7aeaf5f272ee1d6b8971b05a5a64b229"
+      ]
+    ],
+    "sv": [
+      [
+        "sv-v1.1.bin",
+        20971520,
+        "35abb4445ba6dd5da6098dffd68d38067011122b815baa88a470e8254b651a67"
+      ],
+      [
+        "sv-v1.2.bin",
+        17306696,
+        "00e9b937a9463297cb25083bd4dd51a28c456bd502b0a7c508d6d7aa8f95aaf5"
+      ]
+    ]
+  };
+  const speechMb = (l) => Math.round([...SPEECH_FILES.vad, ...SPEECH_FILES[l]].reduce((n, f) => n + f[1], 0) / 1e6);
+  const canTranscribe = () => !!(window.Worker && window.WebAssembly && window.DecompressionStream && window.OfflineAudioContext && window.isSecureContext && window.crypto && crypto.subtle);
+
+  let speech = null; // { lang, ready, text(pcm), close() }
+  function speechEngine(l, onProgress) {
+    if (speech && speech.lang === l) { speech.onProgress = onProgress; return speech; }
+    if (speech) speech.close();
+    const w = new Worker(`${ROOT}assets/speech/worker.js?v=1`);
+    const waiting = new Map();
+    let next = 0, readyOk, readyFail;
+    const me = { lang: l, onProgress,
+      ready: new Promise((ok, fail) => { readyOk = ok; readyFail = fail; }),
+      text: (pcm) => new Promise((ok, fail) => { const id = ++next; waiting.set(id, { ok, fail }); w.postMessage({ type: "text", id, pcm }, [pcm.buffer]); }),
+      close(e = new Error("closed")) { w.terminate(); if (speech === me) speech = null; readyFail(e); waiting.forEach((x) => x.fail(e)); waiting.clear(); } };
+    me.ready.catch(() => {});
+    w.onerror = (e) => { e.preventDefault(); me.close(new Error(e.message || "worker")); };
+    w.onmessage = ({ data: m }) => {
+      if (m.type === "progress") me.onProgress(m.done);
+      else if (m.type === "ready") readyOk();
+      else if (m.type === "error" && m.stage === "load") me.close(new Error(m.message));
+      else {
+        const x = waiting.get(m.id);
+        waiting.delete(m.id);
+        if (x) { if (m.type === "text") x.ok(m.text); else x.fail(new Error(m.message)); }
+      }
+    };
+    w.postMessage({ type: "load", base: SPEECH_BASE, files: { vad: SPEECH_FILES.vad, model: SPEECH_FILES[l] }, lang: l });
+    return (speech = me);
+  }
+
+  /** A recording as the model wants it: one channel, 16 kHz. */
+  async function pcmOf(url) {
+    const bytes = await (await fetch(url)).arrayBuffer();
+    const sound = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(bytes); // also resamples to 16 kHz
+    const out = new Float32Array(sound.length);
+    for (let c = 0; c < sound.numberOfChannels; c++) sound.getChannelData(c).forEach((v, i) => { out[i] += v / sound.numberOfChannels; });
+    return out;
+  }
+
+  const saidText = (l, i) => {
+    const s = saved[l].speaking;
+    if (said[l][i] === undefined && s.feedback && s.feedback[i]) said[l][i] = s.said[i]; // checked on an earlier visit
+    return said[l][i] === undefined ? [] : [h("strong", {}, tr("What we heard")), ...(said[l][i]
+      ? [h("div", { class: "ex-text ex-said", lang: l }, said[l][i]), feedbackBox(tests[l].parts.speaking.tasks[i], i, s, said[l][i])] : [h("p", { class: "ex-muted" }, tr("We didn't hear any words in this recording."))])];
+  };
+
+  function saidBox(l) {
+    const box = h("div", { class: "ex-card ex-fb", "data-said-box": "", "aria-live": "polite" });
+    const list = () => recordings[l].map((url, i) => ({ url, i })).filter((r) => r.url && said[l][r.i] === undefined);
+    const offer = (message) => {
+      if (!list().length) { box.hidden = !said[l].some((t) => t !== undefined); box.replaceChildren(note()); return; }
+      box.hidden = false;
+      box.replaceChildren(...(message ? [h("p", {}, message)] : []), button(tr("Show what I said"), run),
+        h("p", { class: "ex-muted" }, tr("Turns your recordings into text, so you can compare them with the model answers. The first time it downloads about {mb} MB. Your voice stays in this browser.", { mb: speechMb(l) })));
+    };
+    const note = () => h("p", { class: "ex-muted" }, tr("The text shows which words the computer recognised. It can be wrong, and it doesn't judge your pronunciation or grammar."));
+    async function run() {
+      const line = h("p", { role: "status" }, tr("Getting ready…"));
+      box.replaceChildren(line, h("div", { class: "ex-mic", "aria-hidden": "true" }, h("i")));
+      const bar = box.querySelector(".ex-mic i");
+      try {
+        const engine = speechEngine(l, (done) => {
+          bar.style.transform = `scaleX(${done})`;
+          line.textContent = done < 1 ? tr("Downloading: {percent}", { percent: ltr(`${Math.floor(done * 100)}%`) }) : tr("Getting ready…");
+        });
+        onLeave(() => engine.close()); // stops the download and frees the memory
+        await engine.ready;
+        line.textContent = tr("Listening to your answers…");
+        let failed = 0;
+        for (const { url, i } of list()) {
+          try {
+            const text = await engine.text(await pcmOf(url));
+            if (recordings[l][i] !== url) return; // started again meanwhile
+            said[l][i] = text;
+            const slot = document.querySelector(`[data-said="${i}"]`);
+            if (slot) slot.replaceChildren(...saidText(l, i));
+          } catch (e) { if (speech !== engine) throw e; failed++; }
+        }
+        track(`mock-said-${l}`);
+        if (failed) offer(tr("Some recordings couldn't be turned into text. You can try again."));
+        else box.replaceChildren(note());
+      } catch (e) {
+        offer(tr("That didn't work. Check your connection and try again. You can still listen to your recordings below."));
+      }
+    }
+    box.refresh = offer;
+    offer();
+    return box;
+  }
+
   /* ---------- Results ---------- */
   function finished(kind) {
     track(`mock-done-${kind}-${lang}`);
@@ -689,7 +818,7 @@
           : tr("The YKItie app has nine more full tests and two mini tests, with AI checks of your writing and a full Finnish course from zero to B1.")),
         appLink(`mock-cta-${kind}`))));
     nav.append(h("div", { class: "ex-tabs" }), button(tr("Do this part again"), async () => {
-      if (!(await ask(tr("Do this part again?"), kind === "writing" ? tr("Your answers and AI feedback in this part will be deleted.") : tr("Your answers in this part will be deleted."), tr("Start again"), tr("Keep them")))) return;
+      if (!(await ask(tr("Do this part again?"), kind === "writing" || kind === "speaking" ? tr("Your answers and AI feedback in this part will be deleted.") : tr("Your answers in this part will be deleted."), tr("Start again"), tr("Keep them")))) return;
       delete saved[lang][kind];
       if (kind === "speaking") forgetRecordings(lang);
       save();
@@ -727,18 +856,19 @@
   }
 
   /* AI feedback: the text goes to YKItie's relay only when the learner asks for it. The relay counts
-     each person's free checks (WEB_PERSON_LIMIT); the browser only remembers them to show the right text. */
-  const CHECKS = 3;
-  const checksLeft = () => CHECKS - (store.get("ykitie-mock-checks") || 0);
-  const setChecksUsed = (n) => { store.set("ykitie-mock-checks", n); document.querySelectorAll(".ex-fb").forEach((el) => el.refresh()); };
-  async function getFeedback(task, text) {
+     each person's free checks (WEB_PERSON_LIMIT, WEB_PERSON_SPOKEN_LIMIT); the browser only remembers them to
+     show the right text. A spoken answer is sent as the text that this browser heard, never as sound. */
+  const CHECKS = { written: { n: 3, key: "ykitie-mock-checks" }, spoken: { n: 4, key: "ykitie-mock-spoken-checks" } };
+  const checksLeft = (c) => c.n - (store.get(c.key) || 0);
+  const setChecksUsed = (c, n) => { store.set(c.key, n); document.querySelectorAll("[data-feedback]").forEach((el) => el.refresh()); };
+  async function getFeedback(task, text, spoken) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 60000);
     try {
       const res = await fetch(`${RELAY}/web/write-feedback`, {
         method: "POST", signal: ctrl.signal,
         headers: { "Content-Type": "application/json", "X-Web-Pass": pass.pass },
-        body: JSON.stringify({ task: task.task_fi, text, level: "B1", min_words: task.min_words, rubric: task.rubric, model_answer: task.model.fi, language: lang, explain_in: PAGE_LANG }),
+        body: JSON.stringify({ task: task.task_fi, text, level: "B1", min_words: task.min_words, rubric: task.rubric, model_answer: task.model.fi, language: lang, explain_in: PAGE_LANG, spoken: spoken || undefined }),
       });
       if (res.status === 429) throw new Error((await res.json()).error === "used" ? "used" : "limit");
       if (res.status === 401) { forgetPass(); throw new Error("pass"); }
@@ -749,41 +879,47 @@
   // The learner's text with each correction applied, as in the app (mobile/src/ai/writeFeedback.ts).
   const correctedText = (text, corrections) => corrections.reduce((t, c) => t.replace(c.original, () => c.fixed), text);
   const SCORE = [tr("Not yet"), tr("Needs work"), tr("Getting there"), tr("Good"), tr("Excellent")];
-  function feedbackView(f, text) {
+  function feedbackView(f, text, spoken) {
     const score = (label, n) => h("span", {}, `${label}: `, h("strong", {}, `${SCORE[n]} (${ltr(`${n}/4`)})`));
     return [h("h3", {}, tr("Feedback")), h("p", {}, f.summary),
       h("div", { class: "ex-actions" }, score(tr("Task"), f.scores.task), score(tr("Grammar"), f.scores.grammar), score(tr("Vocabulary"), f.scores.vocabulary)),
       ...(f.corrections.length ? [
         h("h3", {}, tr("Corrections")),
         h("ul", {}, f.corrections.map((c) => h("li", {}, h("div", { lang }, h("del", {}, c.original), " → ", h("ins", {}, c.fixed)), h("div", { class: "ex-muted" }, c.why)))),
-        h("h3", {}, tr("Your text, corrected")),
+        h("h3", {}, spoken ? tr("Your answer, corrected") : tr("Your text, corrected")),
         h("div", { class: "ex-text ex-fixed", lang }, correctedText(text, f.corrections)),
       ] : [h("p", { class: "ok" }, tr("✓ No mistakes found."))]),
-      h("p", { class: "ex-muted" }, tr("Written by AI, which can make mistakes. Not an official YKI score."))];
+      h("p", { class: "ex-muted" }, `${spoken ? `${tr("The AI read the text above. It can't hear your pronunciation, and if the computer misheard a word, the correction can be wrong too.")} ` : ""}${tr("Written by AI, which can make mistakes. Not an official YKI score.")}`)];
   }
   const appLink = (event) => h("div", {}, h("a", { class: "m-btn", href: "index.html#download", "data-event": event }, tr("See the YKItie app")));
-  function feedbackBox(task, i, s) {
-    const box = h("div", { class: "ex-fb", "aria-live": "polite" });
+  /** `heard`: the text of a spoken answer. Without it, the box is for the learner's own text (s.texts). */
+  function feedbackBox(task, i, s, heard) {
+    const box = h("div", { class: "ex-fb", "aria-live": "polite", "data-feedback": "" });
+    const spoken = heard !== undefined, text = spoken ? heard : s.texts[i], checks = spoken ? CHECKS.spoken : CHECKS.written;
+    let busy = false;
     s.feedback = s.feedback || [];
     const offer = (message) => {
-      if (checksLeft() <= 0) {
-        box.replaceChildren(h("p", {}, tr("You've used your free AI checks. The YKItie app has nine more full mock tests, with AI checks of your writing.")), appLink("mock-cta-check"),
+      if (checksLeft(checks) <= 0) {
+        box.replaceChildren(h("p", {}, spoken ? tr("You've used your free AI checks for speaking. The YKItie app has nine more full mock tests.") : tr("You've used your free AI checks. The YKItie app has nine more full mock tests, with AI checks of your writing.")), appLink("mock-cta-check"),
           h("p", { class: "ex-muted" }, tr("You can still compare this text with the model answer and use the checklist below.")));
         return;
       }
-      const b = button(tr("Correct my text with AI"), async () => {
-        if (!(await gate())) return;
-        b.disabled = true;
-        b.textContent = tr("Checking your text…");
+      const b = button(spoken ? tr("Correct my answer with AI") : tr("Correct my text with AI"), async () => {
+        if (busy || !(await gate())) return;
+        busy = b.disabled = true;
+        b.textContent = spoken ? tr("Checking your answer…") : tr("Checking your text…");
         try {
-          const f = await getFeedback(task, s.texts[i]);
+          const f = await getFeedback(task, text, spoken);
           s.feedback[i] = f;
+          if (spoken) (s.said = s.said || [])[i] = text;
           save();
-          track(`mock-feedback-${lang}`);
-          setChecksUsed(CHECKS - checksLeft() + 1);
+          track(`mock-feedback-${spoken ? "spoken-" : ""}${lang}`);
+          busy = false;
+          setChecksUsed(checks, checks.n - checksLeft(checks) + 1);
         } catch (e) {
+          busy = false;
           if (e.message === "used") {
-            setChecksUsed(CHECKS);
+            setChecksUsed(checks, checks.n);
             return;
           }
           offer(e.message === "limit" ? tr("AI feedback is busy today. This didn't use up a check. Try again tomorrow, or compare your text with the model answer.")
@@ -792,9 +928,9 @@
         }
       });
       box.replaceChildren(...(message ? [h("p", {}, message)] : []), b,
-        h("p", { class: "ex-muted" }, `${trn(checksLeft(), "{n} free check left.", "{n} free checks left.")} ${tr("Your text is sent to an AI service for checking. We don't store it. Leave out personal details.")} `, h("a", { href: `${ROOT}privacy.html#mock-test`, target: "_blank" }, tr("Privacy"))));
+        h("p", { class: "ex-muted" }, `${trn(checksLeft(checks), "{n} free check left.", "{n} free checks left.")} ${spoken ? tr("The text above is sent to an AI service for checking, not your voice. We don't store it. If you said something private, don't send it.") : tr("Your text is sent to an AI service for checking. We don't store it. Leave out personal details.")} `, h("a", { href: `${ROOT}privacy.html#mock-test`, target: "_blank" }, tr("Privacy"))));
     };
-    box.refresh = () => { if (s.feedback[i]) box.replaceChildren(...feedbackView(s.feedback[i], s.texts[i])); else offer(); };
+    box.refresh = () => { if (s.feedback[i]) box.replaceChildren(...feedbackView(s.feedback[i], text, spoken)); else if (!busy) offer(); };
     box.refresh();
     return box;
   }
@@ -814,9 +950,10 @@
       const s = saved[lang].speaking, l = lang;
       review("speaking", [h("div", { class: "ex-score" }, h("h1", {}, tr("Speaking: listen to yourself")),
         h("p", { class: "ex-muted" }, tr("In the real test, trained assessors judge your pronunciation, fluency, grammar and vocabulary. This check is only a guide."))),
+      canTranscribe() && saidBox(l),
       ...tests[lang].parts.speaking.tasks.map((t, i) => h("section", { class: "ex-card ex-item" }, h("h2", {}, tr("Task {i}", { i: i + 1 })), h("p", { lang }, t.task_fi), h("p", { class: "ex-muted" }, t.task_en),
         t.prompt && h("p", { lang }, `🔊 “${t.prompt.fi}”`),
-        h("div", { "data-recording": String(i) }, player(l, i)), model(t.model), checklist(t.checklist, s.ticks[i])))]);
+        h("div", { "data-recording": String(i) }, player(l, i)), h("div", { "data-said": String(i) }, saidText(l, i)), model(t.model), checklist(t.checklist, s.ticks[i])))]);
     },
   };
 

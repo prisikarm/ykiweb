@@ -54,7 +54,8 @@ python3 ../ykiapp/content/tools/build_web_mock.py mock
 ```
 
 - Answers are kept in the visitor's browser (`ykitie-mock-*` in local storage). Speaking recordings stay in the tab's memory.
-- AI feedback goes to the app's relay, path `/web/write-feedback` (see `relay/README.md` in `ykiapp`). It only works from ykitie.com and allows 3 checks per email address, plus daily caps. If it fails, the page says so, and the model answer and checklist still work.
+- **Show what I said** (speaking results) turns the recordings into text with [tinyasr](https://github.com/dkaraush/tinyasr) (Apache-2.0), in the browser: `assets/speech/worker.js` and the two `.wasm` files, taken from tinyasr's commit `c2e03f2`. The models (about 40 MB per language) are the Android app's, at `https://packs.ykitie.com/asr/`; their names, sizes and SHA-256 are `SPEECH_FILES` in `assets/mock.js`. **Don't delete those files from the server.** The browser caches them (`ykitie-speech-v1`). After changing `worker.js` or a `.wasm` file, raise the worker's `?v=` in `assets/mock.js`.
+- AI feedback goes to the app's relay, path `/web/write-feedback` (see `relay/README.md` in `ykiapp`). It only works from ykitie.com and allows 3 checks of texts and 4 of spoken answers per email address, plus daily caps. A spoken answer is sent as the text that the browser recognised, with `spoken: true`, so the AI ignores mishearings and accepts spoken forms. If it fails, the page says so, and the model answer and checklist still work.
 - To test feedback locally, run `node relay/dev-server.mjs` in `ykiapp` and serve this site on port 8000.
 - Before the first part, visitors enter their email, can tick marketing consent (optional) and solve a Cloudflare Turnstile captcha. The relay (`/web/start`) checks the captcha, saves the email and returns a pass for 30 days. The emails are in Cloudflare D1; see `relay/README.md` in `ykiapp` for how to list, unsubscribe and delete people.
 - The captcha's site key is `CAPTCHA_KEY` in `assets/mock.js`. It works only on ykitie.com; on localhost the page uses Cloudflare's test key.
@@ -68,6 +69,8 @@ python3 ../ykiapp/content/tools/build_web_mock.py mock
 | `mock-start-<part>-<language>` | Began a part, e.g. `mock-start-reading-fi` |
 | `mock-done-<part>-<language>` / `mock-done-all-<language>` | Finished a part / all four |
 | `mock-feedback-<language>` | Got AI feedback on a text |
+| `mock-feedback-spoken-<language>` | Got AI feedback on a spoken answer |
+| `mock-said-<language>` | Turned speaking answers into text |
 | `mock-want-web-yes` / `mock-want-web-no` | Would they use the whole course on a computer? |
 | `mock-cta-home` / `mock-cta-<part>` | Clicked “See the YKItie app” (`mock-cta-check`: after using the free AI checks) |
 

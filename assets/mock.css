@@ -164,3 +164,6 @@
 [dir="rtl"] .ex-zoom { direction: ltr; }
 /* Short lines in Finnish or Swedish start on the same side as the text around them. Long texts stay on the left. */
 [dir="rtl"] :is(.ex-in h1, .ex-in h2, .ex-r p)[lang] { text-align: right; }
+/* What the learner said, as text, under the recording */
+.ex-said { background: #eef3ff; border-radius: 9px; padding: 10px 14px; margin-top: 6px; }
+.ex-said + .ex-fb { margin-top: 12px; }
